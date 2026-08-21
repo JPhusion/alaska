@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sixteen Days North</title>
+<meta name="description" content="Honolulu, Alaska and Seattle — 28 Aug to 12 Sep 2026.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1211">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alaska">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+
+/* ============================================================
+   TOKENS — light is the base; dark redefines tokens only.
+   ============================================================ */
+:root{
+  --ground:#EFF3F2;
+  --surface:#FFFFFF;
+  --surface-2:#F6F9F8;
+  --ink:#14201E;
+  --ink-2:#3D4E4B;
+  --muted:#5C716D;
+  --line:#DBE4E1;
+  --line-strong:#C3D0CC;
+  --accent:#0F6A64;
+  --accent-soft:#DCEDEB;
+  --salmon:#A2452F;
+  --salmon-soft:#F7E5E0;
+  --aurora:#3D8A63;
+  --shadow:0 1px 2px rgba(20,32,30,.05), 0 8px 24px -12px rgba(20,32,30,.18);
+  --shadow-lift:0 2px 4px rgba(20,32,30,.06), 0 18px 40px -18px rgba(20,32,30,.28);
+
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  --r:14px;
+  --pad:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0B1211;
+    --surface:#141F1D;
+    --surface-2:#1A2725;
+    --ink:#E8EEEC;
+    --ink-2:#C2D0CD;
+    --muted:#8CA09B;
+    --line:#233230;
+    --line-strong:#31433F;
+    --accent:#5BC7BB;
+    --accent-soft:#12302E;
+    --salmon:#EE9077;
+    --salmon-soft:#33201A;
+    --aurora:#7ACE9E;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 18px 40px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B1211;
+  --surface:#141F1D;
+  --surface-2:#1A2725;
+  --ink:#E8EEEC;
+  --ink-2:#C2D0CD;
+  --muted:#8CA09B;
+  --line:#233230;
+  --line-strong:#31433F;
+  --accent:#5BC7BB;
+  --accent-soft:#12302E;
+  --salmon:#EE9077;
+  --salmon-soft:#33201A;
+  --aurora:#7ACE9E;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 18px 40px -18px rgba(0,0,0,.8);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+
+.shell{max-width:640px;margin:0 auto;padding:0 0 120px;position:relative;}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.top-in{
+  display:flex;align-items:center;gap:12px;
+  padding:8px var(--pad);
+}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}
+.brand b{
+  font-family:var(--f-display);
+  font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+  font-stretch:112%;
+  line-height:1.1;
+}
+.brand span{font-size:11.5px;color:var(--muted);letter-spacing:.03em;font-family:var(--f-mono);}
+.iconbtn{
+  width:44px;height:44px;flex:none;border-radius:13px;
+  border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:var(--ink-2);
+  transition:background .15s, border-color .15s, transform .1s;
+}
+.iconbtn:active{transform:scale(.94);}
+.iconbtn.on{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+:root[data-theme="dark"] .iconbtn.on{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .iconbtn.on{color:#08110F;}}
+.iconbtn svg{width:19px;height:19px;display:block;}
+
+/* ---------- day rail ---------- */
+.rail-wrap{position:relative;border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--ground) 88%, transparent);}
+.rail{
+  display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;
+  padding:8px var(--pad) 10px;
+  scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none;}
+.chip{
+  scroll-snap-align:center;flex:none;
+  width:62px;padding:7px 3px 8px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  transition:border-color .15s, background .15s, transform .1s;
+  position:relative;
+}
+.chip:active{transform:scale(.95);}
+.chip .dn{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+.chip .dd{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.05;font-stretch:105%;}
+.chip .dm{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;}
+.chip .dl{font-size:8.5px;line-height:1.15;color:var(--muted);max-width:52px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;margin-top:2px;letter-spacing:.02em;}
+.chip[aria-selected="true"] .dl{color:inherit;opacity:.8;}
+.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+:root[data-theme="dark"] .chip[aria-selected="true"]{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-selected="true"]{color:#08110F;}}
+.chip[aria-selected="true"] .dn,.chip[aria-selected="true"] .dm{color:inherit;opacity:.75;}
+.chip.is-today::after{
+  content:"";position:absolute;top:5px;right:6px;
+  width:6px;height:6px;border-radius:50%;background:var(--salmon);
+}
+.chip[aria-selected="true"].is-today::after{background:var(--surface);}
+.chip.past{background:var(--surface-2);border-color:var(--line);}
+.chip.past .dd{color:var(--muted);}
+.chip[aria-selected="true"].past{background:var(--accent);border-color:var(--accent);}
+.chip[aria-selected="true"].past .dd{color:inherit;}
+
+/* ---------- hero ---------- */
+.hero{margin:14px var(--pad);padding:16px 16px 15px;border-radius:20px;position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);}
+.hero::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--aurora) 45%,var(--salmon));
+}
+.eyebrow{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.cd{display:flex;gap:6px;align-items:flex-end;}
+.cd-u{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;
+  background:var(--surface-2);border-radius:12px;padding:11px 2px 9px;}
+.cd-u b{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,8.2vw,38px);line-height:1;
+  font-variant-numeric:tabular-nums;font-stretch:108%;letter-spacing:-.02em;}
+.cd-u span{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);}
+.hero h1{
+  font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.18;
+  margin:12px 0 0;text-wrap:balance;font-stretch:104%;
+}
+.hero p.sub{margin:5px 0 0;color:var(--muted);font-size:13.5px;}
+.hero .route{
+  margin-top:14px;padding-top:13px;border-top:1px solid var(--line);
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);
+  display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;
+}
+.hero .route i{color:var(--muted);font-style:normal;}
+
+/* progress */
+.prog{margin-top:12px;}
+.prog-bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line);}
+.prog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--aurora));border-radius:99px;}
+.prog-lab{display:flex;justify-content:space-between;margin-top:7px;
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.hero.peek{padding:12px 14px;display:flex;align-items:center;gap:12px;}
+.hero.peek .peek-t{flex:1;min-width:0;}
+.hero.peek .peek-t b{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);font-weight:500;}
+.hero.peek .peek-t span{display:block;font-size:14px;font-weight:600;margin-top:2px;line-height:1.25;}
+.back-today{
+  flex:none;padding:10px 13px;border-radius:11px;background:var(--salmon);color:#fff;
+  font-size:13px;font-weight:600;white-space:nowrap;min-height:44px;
+}
+:root[data-theme="dark"] .back-today{color:#2A140E;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .back-today{color:#2A140E;}}
+
+/* install strip */
+.instrip{
+  margin:0 var(--pad) 10px;padding:12px 13px;border-radius:14px;
+  border:1px dashed var(--accent);background:var(--accent-soft);
+  display:flex;align-items:center;gap:12px;
+}
+.instrip svg{width:20px;height:20px;flex:none;color:var(--accent);}
+.instrip .it{flex:1;min-width:0;font-size:13.5px;line-height:1.35;}
+.instrip .it b{display:block;font-weight:600;}
+.instrip .it span{color:var(--muted);font-size:12.5px;}
+.instrip .go{
+  flex:none;min-height:44px;padding:10px 14px;border-radius:11px;background:var(--accent);color:var(--surface);
+  font-size:13px;font-weight:600;white-space:nowrap;
+}
+:root[data-theme="dark"] .instrip .go{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .instrip .go{color:#08110F;}}
+.instrip .x{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--muted);}
+.instrip.hidden{display:none;}
+.linkbtn{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;}
+
+/* ---------- day header ---------- */
+.dayhead{padding:4px var(--pad) 0;display:flex;align-items:flex-start;gap:12px;}
+.dayhead .grow{flex:1;min-width:0;}
+.kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.tag{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  padding:3.5px 8px;border-radius:7px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+}
+.tag.today{background:var(--salmon);border-color:var(--salmon);color:#fff;}
+:root[data-theme="dark"] .tag.today{color:#2A140E;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.today{color:#2A140E;}}
+.tag.leg{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+.dayhead h2{
+  font-family:var(--f-display);font-weight:700;font-size:clamp(23px,6.4vw,29px);line-height:1.12;
+  margin:0;letter-spacing:-.015em;text-wrap:balance;font-stretch:104%;
+}
+.dayhead .date{margin:6px 0 0;color:var(--muted);font-size:13.5px;font-family:var(--f-mono);letter-spacing:.03em;}
+
+/* ---------- timeline ---------- */
+.tl{padding:14px var(--pad) 0;display:flex;flex-direction:column;gap:10px;}
+.blk{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:13px 14px;box-shadow:var(--shadow);position:relative;
+}
+.blk.flight{border-color:var(--salmon);background:linear-gradient(180deg,var(--salmon-soft),var(--surface) 60%);}
+.blk.book{border-color:var(--line-strong);}
+.blk.book::before{
+  content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--accent);
+}
+.blk.book{padding-left:18px;}
+.blk-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.blk.has-badge .blk-top{padding-right:62px;}
+.time{
+  font-family:var(--f-mono);font-weight:700;font-size:12px;letter-spacing:.02em;
+  color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.blk.flight .time{color:var(--salmon);}
+.blk h3{font-family:var(--f-body);font-weight:600;font-size:15.5px;margin:0;line-height:1.3;flex:1;min-width:140px;}
+.badge{
+  position:absolute;top:11px;right:11px;
+  font-family:var(--f-mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+  padding:3.5px 7px;border-radius:6px;white-space:nowrap;
+}
+.badge.f{background:var(--salmon);color:#fff;}
+:root[data-theme="dark"] .badge.f{color:#2A140E;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.f{color:#2A140E;}}
+.badge.b{background:var(--accent);color:#fff;}
+:root[data-theme="dark"] .badge.b{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.b{color:#08110F;}}
+.blk ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.blk li{
+  position:relative;padding-left:15px;font-size:14px;color:var(--ink-2);line-height:1.45;
+}
+.blk li::before{
+  content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;
+  background:var(--line-strong);
+}
+.blk.flight li::before{background:var(--salmon);opacity:.6;}
+.blk.book li::before{background:var(--accent);opacity:.55;}
+
+/* ---------- day nav footer ---------- */
+.daynav{display:flex;gap:10px;padding:22px var(--pad) 0;}
+.daynav button{
+  flex:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;
+  padding:12px 10px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow);
+  transition:transform .1s, border-color .15s;
+}
+.daynav button:active{transform:scale(.98);}
+.daynav button[disabled]{opacity:.35;pointer-events:none;}
+.daynav .dir{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.daynav .lbl{font-size:13.5px;font-weight:600;line-height:1.25;}
+.daynav .next{text-align:right;}
+
+/* ---------- bottom bar ---------- */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:9px var(--pad) calc(9px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--ground) 90%, transparent);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-top:1px solid var(--line);
+}
+.dock-in{max-width:640px;margin:0 auto;display:flex;gap:9px;}
+.dbtn{
+  flex:1;border-radius:13px;border:1px solid var(--line);background:var(--surface);
+  padding:11px 6px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13.5px;font-weight:600;box-shadow:var(--shadow);
+  transition:transform .1s, background .15s, opacity .15s;
+}
+.dbtn.narrow{flex:0 0 52px;padding:11px 0;}
+.dbtn[disabled]{opacity:.35;pointer-events:none;}
+.dbtn:active{transform:scale(.97);}
+.dbtn svg{width:16px;height:16px;flex:none;}
+.dbtn.prime{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+:root[data-theme="dark"] .dbtn.prime{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dbtn.prime{color:#08110F;}}
+.dbtn.hidden{display:none;}
+
+/* ---------- sheet ---------- */
+.scrim{
+  position:fixed;inset:0;z-index:60;background:rgba(8,17,15,.55);
+  opacity:0;pointer-events:none;transition:opacity .2s;
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+.scrim.open{opacity:1;pointer-events:auto;}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:61;
+  max-height:86vh;display:flex;flex-direction:column;
+  background:var(--ground);border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line);
+  transform:translateY(101%);transition:transform .26s cubic-bezier(.3,.8,.35,1);
+  box-shadow:var(--shadow-lift);
+}
+.sheet:not(.open){visibility:hidden;}
+.sheet.open{transform:translateY(0);}
+.sheet-in{max-width:640px;margin:0 auto;width:100%;display:flex;flex-direction:column;min-height:0;}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line-strong);margin:9px auto 3px;flex:none;}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:8px var(--pad) 12px;flex:none;}
+.sheet-head h3{font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.05em;
+  text-transform:uppercase;margin:0;flex:1;font-stretch:108%;}
+.sheet-body{overflow-y:auto;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;}
+
+/* overview list */
+.leggroup{margin-bottom:16px;}
+.leglab{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  padding:0 2px 7px;display:flex;align-items:center;gap:8px;
+}
+.leglab::after{content:"";flex:1;height:1px;background:var(--line);}
+.orow{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  margin-bottom:6px;transition:transform .1s,border-color .15s;
+}
+.orow:active{transform:scale(.985);}
+.orow .num{
+  font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--muted);
+  width:34px;flex:none;letter-spacing:.03em;
+}
+.orow .txt{flex:1;min-width:0;}
+.orow .txt b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;}
+.orow .txt span{display:block;font-size:12px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.02em;margin-top:2px;}
+.orow .marks{display:flex;gap:4px;flex:none;}
+.mk{width:7px;height:7px;border-radius:50%;}
+.mk.f{background:var(--salmon);}
+.mk.b{background:var(--accent);}
+.orow.sel{border-color:var(--accent);background:var(--accent-soft);}
+.orow.today-row .num{color:var(--salmon);}
+
+/* install sheet */
+.ins-step{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);}
+.ins-step:last-child{border-bottom:none;}
+.ins-n{
+  width:26px;height:26px;flex:none;border-radius:8px;background:var(--accent);color:var(--surface);
+  display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700;
+}
+:root[data-theme="dark"] .ins-n{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ins-n{color:#08110F;}}
+.ins-t{flex:1;font-size:14.5px;line-height:1.5;color:var(--ink-2);}
+.ins-t b{color:var(--ink);font-weight:600;}
+.ins-note{
+  margin-top:14px;padding:12px 13px;border-radius:12px;background:var(--surface-2);
+  border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5;
+}
+.seg{display:flex;gap:6px;padding:4px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:11px;margin-bottom:4px;}
+.seg button{flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);
+  transition:background .15s,color .15s;}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);}
+
+.glyph{display:inline-grid;place-items:center;width:20px;height:20px;vertical-align:-4px;}
+.glyph svg{width:17px;height:17px;}
+
+.foot{padding:26px var(--pad) 0;text-align:center;color:var(--muted);font-size:11.5px;
+  font-family:var(--f-mono);letter-spacing:.05em;}
+
+@media (min-width:560px){
+  :root{--pad:24px;}
+  .cd-u{padding:14px 4px 11px;}
+}
+
+/* update / offline bars */
+.updbar{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(78px + env(safe-area-inset-bottom));z-index:70;
+  display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--ground);
+  padding:10px 12px 10px 16px;border-radius:13px;box-shadow:var(--shadow-lift);
+  font-size:13.5px;max-width:calc(100% - 32px);
+}
+.updbar button{
+  background:var(--accent);color:var(--surface);font-weight:600;font-size:13px;
+  padding:8px 12px;border-radius:9px;min-height:36px;
+}
+:root[data-theme="dark"] .updbar button{color:#08110F;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .updbar button{color:#08110F;}}
+body.offline .brand span::after{
+  content:" · offline";color:var(--salmon);
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="top-in">
+      <button class="iconbtn" id="btn-today-top" aria-label="Jump to today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <div class="brand">
+        <b>Sixteen Days North</b>
+        <span id="brand-sub">28 Aug – 12 Sep 2026</span>
+      </div>
+      <button class="iconbtn" id="btn-theme" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail" role="tablist" aria-label="Trip days"></div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero"></section>
+
+  <div class="instrip hidden" id="instrip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4.5 20h15"/></svg>
+    <span class="it"><b>Keep it on your home screen</b><span>Opens like an app, and works with no signal.</span></span>
+    <button class="go" id="instrip-go">How</button>
+    <button class="x" id="instrip-x" aria-label="Dismiss">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <main id="day" role="tabpanel" tabindex="-1"></main>
+
+  <p class="foot" id="foot">Swipe left or right to change day</p>
+</div>
+
+<nav class="dock">
+  <div class="dock-in">
+    <button class="dbtn narrow" id="btn-prev" aria-label="Previous day">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg>
+    </button>
+    <button class="dbtn prime" id="btn-today">Today</button>
+    <button class="dbtn narrow" id="btn-next" aria-label="Next day">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 16 12l-6.5 7"/></svg>
+    </button>
+    <button class="dbtn" id="btn-overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      All days
+    </button>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet-overview" role="dialog" aria-modal="true" aria-label="All days">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h3>The whole trip</h3>
+      <button class="iconbtn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="overview-body"></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-install" role="dialog" aria-modal="true" aria-label="Install">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h3>Put it on your phone</h3>
+      <button class="iconbtn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="install-body"></div>
+  </div>
+</div>
+<script>
+"use strict";
+
+
+/* ============================================================
+   TRIP DATA — transcribed from the itinerary
+   kind: "plan" | "flight" | "book"
+   ============================================================ */
+const TRIP = [
+{n:1,date:"2026-08-28",leg:"Honolulu",title:"Sydney → Honolulu → Juneau",sub:"Pearl Harbor on the long layover",blocks:[
+  {kind:"flight",t:"10:40 am",h:"Arrive Honolulu",items:["Immigration","Baggage claim","Customs","Re-check luggage for reconnecting bags","SmarteCarte lockers for hand-carry storage — ground level near baggage claim #18 / information counter"]},
+  {kind:"plan",t:"12:30 pm",h:"Leave the airport",items:["Taxi or Uber to Pearl Harbor, 15–20 min"]},
+  {kind:"book",h:"Pearl Harbor",items:["USS Arizona Memorial — booked for 1 pm and 2 pm","USS Missouri Battleship — closes 4 pm, only doable if we make the 1 pm Arizona"]},
+  {kind:"plan",t:"5:00 – 6:30 pm",h:"Back at the airport",items:["Dinner","Pick up the stored luggage"]},
+  {kind:"flight",t:"11:30 pm",h:"Depart for Juneau",items:["Layover Seattle 8:13 am (+1) → 9:57 am","Arrive Juneau 11:35 am"]}
+]},
+{n:2,date:"2026-08-29",leg:"Juneau",title:"Mendenhall Glacier",sub:"Land at 11:35 am, straight out to the ice",blocks:[
+  {kind:"flight",t:"11:35 am",h:"Arrive Juneau"},
+  {kind:"book",t:"12:30 pm",h:"Pick up rental car",items:["Juneau Airport, reserved for 2 days"]},
+  {kind:"book",h:"Check in — Best Western Country Lane Inn",items:["Breakfast included, laundry available"]},
+  {kind:"plan",h:"Lunch"},
+  {kind:"plan",h:"Mendenhall Glacier Visitor Center",items:["Nugget Falls Trail","Glacier viewpoints"]},
+  {kind:"plan",h:"Steep Creek & St. Therese",items:["Walk back to the carpark, entrance from the other side","Steep Creek Boardwalk — bears catching salmon, better chance in the evening","National Shrine of St. Therese — slim chance of humpbacks from behind the chapel, ~30 min from Mendenhall"]},
+  {kind:"plan",t:"Evening",h:"Dinner in downtown Juneau"}
+]},
+{n:3,date:"2026-08-30",leg:"Juneau",title:"Glacier helicopter & dog sledding",sub:"The big one",blocks:[
+  {kind:"plan",h:"Breakfast at the hotel"},
+  {kind:"book",t:"9:45 am – 12:45 pm",h:"Coastal Helicopters — Glacier + Dog Sledding",items:["90 minute tour, hotel pick-up at 10 am","Temperature averages 15–20° cooler than the ground","Layered clothing, hats, gloves and sunglasses required","Glacier over-boots supplied; rain jackets and pants available","No bags allowed"]},
+  {kind:"plan",t:"1:30 – 2:30 pm",h:"Lunch downtown"},
+  {kind:"plan",t:"3:00 pm",h:"Goldbelt Tram",items:["Temporarily closed in April after an incident — check before going"]},
+  {kind:"plan",t:"3:30 – 6:30 pm",h:"Downtown Juneau",items:["Juneau Sea Walk","Tahku Whale Fountain","Waterfront stroll","Shops and a city walk","Optional: Treadwell Mine Ruins on Douglas Island, 10 min from downtown"]},
+  {kind:"plan",t:"Evening",h:"Dinner, then return the car",items:["Optional: Gold Creek Salmon Bake — last sitting 6 pm, US$79 pp, 2 hrs","Return the rental car"]}
+]},
+{n:4,date:"2026-08-31",leg:"Seward",title:"Juneau → Anchorage → Seward",sub:"Turnagain Arm the whole way down",blocks:[
+  {kind:"flight",t:"7:35 – 9:28 am",h:"AS73 Juneau → Anchorage",items:["Seats 18A, 18B, 18C"]},
+  {kind:"book",t:"10:00 am",h:"Pick up rental car",items:["Anchorage Airport, reserved for 3 days"]},
+  {kind:"plan",h:"Drive to Seward — 2.5 hrs without stops",items:["Potter Marsh — elevated boardwalk, 800 m, good chance of salmon and moose, allow 45 min","Beluga Point — scenic Turnagain Arm, 15 min","Girdwood for lunch: Chair 5 Restaurant, casual pub food","Alyeska Resort to look around, tram $48 (optional)","Portage Lake / Glacier / Williwaw Fish Viewing Platform"]},
+  {kind:"book",h:"Check in — Alaska Creekside Cabins",items:["2 nights, no meals included"]},
+  {kind:"plan",h:"Seward",items:["Exit Glacier, if time allows — otherwise on the way back to Anchorage","Walk around Resurrection Bay, find parking for tomorrow's cruise","Shop at Safeway for breakfast, dinner and snacks","Dinner in the cabin, or Le Barn Apetit Creperie"]}
+]},
+{n:5,date:"2026-09-01",leg:"Seward",title:"Kenai Fjords cruise",sub:"7.5 hours out among the glaciers",blocks:[
+  {kind:"book",t:"9:30 am – 5:00 pm",h:"Kenai Fjords Cruise",items:["Meeting point: 1412 4th Ave, Seward","Glaciers, wildlife viewing, fjord scenery","Lunch included — 2 turkey and 1 beef sandwich ordered","Dress in layers: rain-proof gear, hats, gloves, rubber-soled shoes","Parking across the street from Harbor 360 Hotel — North Parking Lot, $10"]},
+  {kind:"plan",t:"Evening",h:"Seward",items:["Walk around Resurrection Bay","Dinner in Seward"]}
+]},
+{n:6,date:"2026-09-02",leg:"Anchorage",title:"Seward → Anchorage",sub:"Salmon stops the whole way north",blocks:[
+  {kind:"plan",h:"Scenic stops",items:["Exit Glacier, if we missed it on the way in","Salmon viewing at Moose Creek","Tern Lake — photo stop","Moose Pass — coffee and a stretch"]},
+  {kind:"plan",h:"Tern Lake salmon platform (backup if no luck at Moose Creek)",items:["Drive north on the Seward Highway","Reach the Tern Lake / Sterling Highway junction","Turn into the Tern Lake Day Use Area, west of the junction","Park at the day-use area and follow signs toward the lake and restrooms","The fish-viewing platform is beside the lake, overlooking Dave's Creek where salmon spawn"]},
+  {kind:"plan",h:"Anchorage",items:["Point Woronzof overlook","Walk around downtown","Dinner: F Street Station, or 49th State Brewing"]},
+  {kind:"book",h:"Check in — Comfort Suites Anchorage Int. Airport",items:["1 night, breakfast included"]}
+]},
+{n:7,date:"2026-09-03",leg:"Chena Hot Springs",title:"North to Chena Hot Springs",sub:"First aurora attempt tonight",blocks:[
+  {kind:"plan",h:"Return the rental car at Anchorage Airport"},
+  {kind:"flight",t:"10:02 – 11:05 am",h:"AS226 Anchorage → Fairbanks"},
+  {kind:"book",t:"12:00 pm",h:"Pick up rental car — Budget, Fairbanks",items:["Reserved for 3 days"]},
+  {kind:"plan",h:"Lunch in downtown Fairbanks",items:["Option: The Chowder House"]},
+  {kind:"plan",h:"Drive to Chena Hot Springs — 1.5 hrs",items:["North Pole / Santa Claus House — ~20 min from downtown","Alyeska Pipeline Viewing Point — ~30 min from North Pole","Chena Hot Springs — ~1 hr 10 min from the pipeline"]},
+  {kind:"book",h:"Check in — Chena Hot Springs",items:["No meals included, laundry may be available"]},
+  {kind:"plan",t:"Evening",h:"Aurora attempt #1",items:["Hot springs soak, then rest before the aurora","Dinner"]}
+]},
+{n:8,date:"2026-09-04",leg:"Chena Hot Springs",title:"Aurora night at Charlie Dome",sub:"Late one — back at 3:30 am",blocks:[
+  {kind:"plan",h:"Slow start",items:["Sleep in","Brunch"]},
+  {kind:"plan",h:"Around the resort",items:["Aurora Ice Museum","ATV riding","Early dinner, then rest before the tour"]},
+  {kind:"book",t:"10:30 pm – 3:30 am",h:"Aurora Viewing Tour — Charlie Dome",items:["Meet at the activity centre 15 min before the tour starts","Bring warm clothes, snacks and water","Tell the guide if you need extra warm gear","20–30 min each way to the destination"]}
+]},
+{n:9,date:"2026-09-05",leg:"Chena Hot Springs",title:"Buffer day",sub:"Spare night for the aurora if we need it",blocks:[
+  {kind:"plan",h:"Free day",items:["Sleep in","Brunch","Relax at the resort or explore around","Optional: Chena River Recreation Area"]},
+  {kind:"plan",t:"Night",h:"Final aurora backup attempt"}
+]},
+{n:10,date:"2026-09-06",leg:"To Seattle",title:"Fairbanks → Seattle",sub:"Four hours to fill before the flight",blocks:[
+  {kind:"plan",h:"Check out",items:["Breakfast","Check out of the resort","Return the rental car before 12 pm"]},
+  {kind:"plan",h:"4 hr gap before departure",items:["Option 1: Pioneer Park","Option 2: Pike's Landing"]},
+  {kind:"flight",t:"4:01 – 8:45 pm",h:"AS242 Fairbanks → Seattle",items:["Walk out the door from baggage claim, look up and check the gate number","Send Thomas the gate number","Estimate home by 10 pm"]}
+]},
+{n:11,date:"2026-09-07",leg:"Seattle",title:"Boeing day",sub:"US Labor Day",blocks:[
+  {kind:"plan",t:"8:45 – 9:00 am",h:"Leave home",items:["Approx. 45 min drive"]},
+  {kind:"book",t:"11:00 am – 12:30 pm",h:"Boeing Future of Flight",items:["Check in at the service desk at least 30 min before the tour","Sky Deck","Boeing Everett Factory Tour","Future of Flight Gallery","Boeing Store","Revisit the Sky Deck at 3:30 pm"]},
+  {kind:"plan",h:"Bellevue",items:["Bellevue Square Mall if we arrive early"]},
+  {kind:"book",t:"7:00 pm",h:"Dinner — Fogo de Chão",items:["Brazilian steakhouse"]}
+]},
+{n:12,date:"2026-09-08",leg:"Seattle",title:"Seattle city day",sub:"Tight schedule — watch the leave-by times",blocks:[
+  {kind:"plan",t:"8:45 am",h:"Leave to pick up Clara",items:["At Clara's by 9:20 am"]},
+  {kind:"plan",t:"9:40 am",h:"Bruce Lee memorial site",items:["20 min, leave by 10 am"]},
+  {kind:"plan",t:"10:20 am",h:"Kerry Park",items:["Photos, 10 min, leave by 10:30 am"]},
+  {kind:"plan",t:"10:45 am",h:"Pike Place Market",items:["10:50 am — Gum Wall on the way to chowder","11:00 am — chowder, then walk around","Leave by 2 pm"]},
+  {kind:"book",t:"2:30 pm",h:"Microsoft HQ tour"},
+  {kind:"plan",t:"Evening",h:"Dinner — Castilla, Bellevue",items:["Tapas"]}
+]},
+{n:13,date:"2026-09-09",leg:"Vancouver",title:"Day trip to Vancouver",sub:"7:30 am out, back by 10 pm",blocks:[
+  {kind:"plan",t:"7:30 am",h:"Leave home",items:["Pick up Clara first"]},
+  {kind:"plan",t:"11:00 am",h:"First stop Richmond — brunch"},
+  {kind:"plan",h:"Around Vancouver",items:["Queen Elizabeth Park","Canada Place","Gastown Steam Clock","Stanley Park","Granville Island"]},
+  {kind:"plan",t:"Evening",h:"Back to Richmond for dinner",items:["Leave Richmond by 7:00 – 7:30 pm"]}
+]},
+{n:14,date:"2026-09-10",leg:"Seattle",title:"Space Needle & the glass museum",sub:"Easy day downtown",blocks:[
+  {kind:"plan",h:"Morning",items:["Aunty Jean Cemetery"]},
+  {kind:"plan",h:"Seattle Center",items:["Space Needle","Chihuly Garden and Glass Museum"]},
+  {kind:"plan",h:"Lunch",items:["Option: Tsuki Shokudo Izakaya"]},
+  {kind:"plan",h:"Afternoon",items:["Amazon Spheres","Option: Gene Coulon Park / Boeing"]},
+  {kind:"plan",t:"Evening",h:"Dinner in Bellevue",items:["Exit Five Korean BBQ","or Pumpkin Rice, Ginza"]}
+]},
+{n:15,date:"2026-09-11",leg:"Seattle",title:"Museum of Flight & last dinner",sub:"Pack tonight — the car leaves at 4:30 am",blocks:[
+  {kind:"plan",h:"Out for the day",items:["Troll","Boeing Museum of Flight","TNT — buy the birthday cake"]},
+  {kind:"plan",t:"Evening",h:"Dinner with Thomas's family",items:["Royal Kitchen, Bellevue"]},
+  {kind:"plan",h:"Packing"},
+  {kind:"flight",t:"4:30 am",h:"Leave home for the airport",items:["This is 4:30 am on Sat 12 Sep — see Day 16"]}
+]},
+{n:16,date:"2026-09-12",leg:"Home",title:"Seattle → Honolulu → Sydney",sub:"Long way home",blocks:[
+  {kind:"flight",t:"4:30 am",h:"Leave home for the airport"},
+  {kind:"flight",t:"7:20 am",h:"AS821 Seattle → Honolulu",items:["Arrive Honolulu 10:47 am"]},
+  {kind:"flight",t:"12:00 pm",h:"AS851 Honolulu → Sydney",items:["Arrive Sydney 6:50 am (+1)"]}
+]}
+];
+
+/* Fixed instants (UTC) */
+const DEPART_UTC = Date.UTC(2026,7,28,10,40);  /* 28 Aug 2026, 8:40 pm Sydney */
+const HOME_UTC   = Date.UTC(2026,8,12,20,50);  /* lands Sydney 6:50 am, 13 Sep 2026 */
+
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const DAYS_S=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function parts(iso){const [y,m,d]=iso.split("-").map(Number);return {y,m:m-1,d};}
+function dObj(iso){const p=parts(iso);return new Date(p.y,p.m,p.d);}
+function localISO(dt){
+  return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+}
+function fullDate(iso){const dt=dObj(iso);return DAYS[dt.getDay()]+", "+dt.getDate()+" "+MONTHS[dt.getMonth()]+" "+dt.getFullYear();}
+function shortDate(iso){const dt=dObj(iso);return DAYS_S[dt.getDay()]+" "+dt.getDate()+" "+MONTHS[dt.getMonth()];}
+
+/* which trip day is "today" in the viewer's own local time */
+function todayIndex(){
+  const iso=localISO(new Date());
+  return TRIP.findIndex(d=>d.date===iso);
+}
+
+const state={sel:0, ti:-1};
+
+/* ============================================================
+   RENDER — day rail
+   ============================================================ */
+const rail=document.getElementById("rail");
+function buildRail(){
+  rail.innerHTML="";
+  TRIP.forEach((d,i)=>{
+    const dt=dObj(d.date);
+    const b=document.createElement("button");
+    b.className="chip"+(i===state.ti?" is-today":"")+((state.ti>-1&&i<state.ti)?" past":"");
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-controls","day");
+    b.setAttribute("aria-selected", i===state.sel?"true":"false");
+    b.tabIndex = i===state.sel?0:-1;
+    b.setAttribute("aria-label","Day "+d.n+", "+fullDate(d.date)+", "+d.leg+(i===state.ti?", today":""));
+    b.innerHTML='<span class="dn">'+DAYS_S[dt.getDay()].toUpperCase()+'</span>'+
+                '<span class="dd">'+dt.getDate()+'</span>'+
+                '<span class="dm">'+MONTHS[dt.getMonth()].toUpperCase()+'</span>'+
+                '<span class="dl">'+esc(d.leg)+'</span>';
+    b.addEventListener("click",()=>select(i));
+    rail.appendChild(b);
+  });
+}
+function syncRail(){
+  [...rail.children].forEach((c,i)=>{
+    c.setAttribute("aria-selected", i===state.sel?"true":"false");
+    c.tabIndex = i===state.sel?0:-1;
+  });
+  const el=rail.children[state.sel];
+  if(el){
+    const target=el.offsetLeft - (rail.clientWidth/2) + (el.offsetWidth/2);
+    rail.scrollTo({left:Math.max(0,target), behavior:"smooth"});
+  }
+}
+
+/* ============================================================
+   RENDER — hero
+   ============================================================ */
+function pad(n){return String(n).padStart(2,"0");}
+function heroHTML(){
+  const now=Date.now();
+  if(now < DEPART_UTC){
+    return '<p class="eyebrow">Wheels up in</p>'+
+      '<div class="cd" id="cd">'+
+        '<div class="cd-u"><b id="cd-d">--</b><span>days</span></div>'+
+        '<div class="cd-u"><b id="cd-h">--</b><span>hrs</span></div>'+
+        '<div class="cd-u"><b id="cd-m">--</b><span>min</span></div>'+
+        '<div class="cd-u"><b id="cd-s">--</b><span>sec</span></div>'+
+      '</div>'+
+      '<h1>Sydney to Honolulu, Friday 28 August</h1>'+
+      '<p class="sub">Sixteen days: Pearl Harbor, Juneau, the Kenai Fjords, the aurora at Chena, then Seattle.</p>'+
+      '<div class="route"><span>SYD</span><i>→</i><span>HNL</span><i>→</i><span>JNU</span><i>→</i><span>ANC</span><i>→</i><span>FAI</span><i>→</i><span>SEA</span><i>→</i><span>SYD</span></div>';
+  }
+  if(state.ti>-1){
+    const d=TRIP[state.ti];
+    const pct=Math.round(((state.ti+1)/TRIP.length)*100);
+    const daysHome=Math.max(0,Math.ceil((HOME_UTC-now)/86400000));
+    return '<p class="eyebrow">Today · '+esc(d.leg)+'</p>'+
+      '<h1 style="margin-top:0">'+esc(d.title)+'</h1>'+
+      '<p class="sub"><b style="color:var(--ink-2);font-weight:600">'+shortDate(d.date)+'</b> · '+esc(d.sub||"")+'</p>'+
+      '<div class="prog"><div class="prog-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="prog-lab"><span>Day '+d.n+' of 16</span><span>'+(daysHome>0?daysHome+' day'+(daysHome===1?'':'s')+' to Sydney':'Almost home')+'</span></div></div>';
+  }
+  if(now > HOME_UTC){
+    return '<p class="eyebrow">Trip complete</p>'+
+      '<h1 style="margin-top:0">Sixteen days, done.</h1>'+
+      '<p class="sub">Every day is still here — pick any of them below.</p>';
+  }
+  return '<p class="eyebrow">In transit</p>'+
+    '<h1 style="margin-top:0">Between days</h1>'+
+    '<p class="sub">Today\'s date isn\'t one of the trip days. Pick a day below.</p>';
+}
+/* compact hero shown while browsing a day that isn't today */
+function peekHTML(){
+  const d=TRIP[state.sel];
+  let rel="";
+  if(state.ti>-1){
+    const diff=state.sel-state.ti;
+    rel = diff===1?"tomorrow":diff===-1?"yesterday":
+          diff>0?("in "+diff+" days"):(Math.abs(diff)+" days ago");
+    rel=" · "+rel;
+  }else if(Date.now()<DEPART_UTC){
+    const days=Math.ceil((dObj(d.date)-new Date(new Date().toDateString()))/86400000);
+    rel = days>0?(" · in "+days+" day"+(days===1?"":"s")):"";
+  }
+  return '<span class="peek-t"><b>Day '+d.n+' of 16'+esc(rel)+'</b>'+
+         '<span>'+fullDate(d.date)+'</span></span>'+
+         '<button class="back-today" id="btn-back">'+(state.ti>-1?'Back to today':(Date.now()<DEPART_UTC?'Countdown':'Day 1'))+'</button>';
+}
+
+function tickCountdown(){
+  const el=document.getElementById("cd-d");
+  if(!el) return;
+  let ms=DEPART_UTC-Date.now();
+  if(ms<=0){render();return;}
+  const d=Math.floor(ms/86400000); ms-=d*86400000;
+  const h=Math.floor(ms/3600000);  ms-=h*3600000;
+  const m=Math.floor(ms/60000);    ms-=m*60000;
+  const s=Math.floor(ms/1000);
+  el.textContent=d;
+  document.getElementById("cd-h").textContent=pad(h);
+  document.getElementById("cd-m").textContent=pad(m);
+  document.getElementById("cd-s").textContent=pad(s);
+}
+
+/* ============================================================
+   RENDER — day body
+   ============================================================ */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function dayHTML(i){
+  const d=TRIP[i];
+  const isToday=i===state.ti;
+  let h="";
+  if(!isToday){
+    h+='<div class="dayhead"><div class="grow">';
+    h+='<div class="kicker"><span class="tag">Day '+d.n+'</span>';
+    h+='<span class="tag leg">'+esc(d.leg)+'</span></div>';
+    h+='<h2>'+esc(d.title)+'</h2>';
+    h+='<p class="date">'+esc(d.sub||fullDate(d.date))+'</p>';
+    h+='</div></div>';
+  }
+  h+='<div class="tl">';
+  d.blocks.forEach(b=>{
+    const cls=b.kind==="flight"?"blk flight has-badge":b.kind==="book"?"blk book has-badge":"blk";
+    h+='<article class="'+cls+'">';
+    h+='<div class="blk-top">';
+    if(b.t) h+='<span class="time">'+esc(b.t)+'</span>';
+    h+='<h3>'+esc(b.h)+'</h3>';
+    if(b.kind==="flight") h+='<span class="badge f">Flight</span>';
+    if(b.kind==="book")   h+='<span class="badge b">Booked</span>';
+    h+='</div>';
+    if(b.items&&b.items.length){
+      h+='<ul>'+b.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+    }
+    h+='</article>';
+  });
+  h+='</div>';
+
+  const prev=TRIP[i-1], next=TRIP[i+1];
+  h+='<div class="daynav">';
+  h+= prev ? '<button data-go="'+(i-1)+'"><span class="dir">← Day '+prev.n+'</span><span class="lbl">'+esc(prev.title)+'</span></button>'
+           : '<button disabled><span class="dir">Start</span><span class="lbl">of the trip</span></button>';
+  h+= next ? '<button class="next" data-go="'+(i+1)+'"><span class="dir">Day '+next.n+' →</span><span class="lbl">'+esc(next.title)+'</span></button>'
+           : '<button class="next" disabled><span class="dir">End</span><span class="lbl">of the trip</span></button>';
+  h+='</div>';
+  return h;
+}
+
+/* ============================================================
+   RENDER — overview
+   ============================================================ */
+function overviewHTML(){
+  let h="", curLeg=null;
+  TRIP.forEach((d,i)=>{
+    if(d.leg!==curLeg){
+      if(curLeg!==null) h+='</div>';
+      h+='<div class="leggroup"><div class="leglab">'+esc(d.leg)+'</div>';
+      curLeg=d.leg;
+    }
+    const nf=d.blocks.filter(b=>b.kind==="flight").length;
+    const nb=d.blocks.filter(b=>b.kind==="book").length;
+    h+='<button class="orow'+(i===state.sel?' sel':'')+(i===state.ti?' today-row':'')+'" data-go="'+i+'">'+
+       '<span class="num">'+(i===state.ti?'NOW':'D'+d.n)+'</span>'+
+       '<span class="txt"><b>'+esc(d.title)+'</b><span>'+shortDate(d.date)+'</span></span>'+
+       '<span class="marks">'+
+         (nf?'<span class="mk f" title="Flight"></span>':'')+
+         (nb?'<span class="mk b" title="Booking"></span>':'')+
+       '</span></button>';
+  });
+  h+='</div>';
+  h+='<div class="ins-note">A <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--salmon);vertical-align:1px"></span> marks a day with a flight. '+
+     'A <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);vertical-align:1px"></span> marks a day with something already booked.</div>';
+  return h;
+}
+
+/* ============================================================
+   CORE
+   ============================================================ */
+function render(){
+  const hero=document.getElementById("hero");
+  const anchor = state.ti>-1 ? state.ti : 0;
+  const onAnchor = state.sel===anchor;
+  if(onAnchor){ hero.className="hero"; hero.innerHTML=heroHTML(); }
+  else{ hero.className="hero peek"; hero.innerHTML=peekHTML(); }
+  document.getElementById("day").innerHTML=dayHTML(state.sel);
+  tickCountdown();
+  syncRail();
+  document.getElementById("btn-today-top").classList.toggle("on", onAnchor);
+  const tb=document.getElementById("btn-today");
+  tb.textContent = state.ti>-1 ? "Today" : (Date.now()<DEPART_UTC ? "Countdown" : "Day 1");
+  tb.classList.toggle("prime", !onAnchor);
+  document.getElementById("btn-prev").disabled = state.sel===0;
+  document.getElementById("btn-next").disabled = state.sel===TRIP.length-1;
+}
+function select(i,scroll){
+  i=Math.max(0,Math.min(TRIP.length-1,i));
+  const same=(i===state.sel);
+  state.sel=i;
+  if(!same||scroll==="force") render();
+  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+  if(document.activeElement && document.activeElement.closest && document.activeElement.closest("#rail")){
+    const el=rail.children[state.sel]; if(el) el.focus();
+  }
+}
+
+document.getElementById("day").addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]");
+  if(b) select(Number(b.dataset.go),true);
+});
+
+function goAnchor(){
+  const t=todayIndex();
+  select(t>-1?t:0,"force");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("btn-today-top").addEventListener("click",goAnchor);
+document.getElementById("btn-today").addEventListener("click",goAnchor);
+document.getElementById("btn-prev").addEventListener("click",()=>select(state.sel-1,true));
+document.getElementById("btn-next").addEventListener("click",()=>select(state.sel+1,true));
+document.getElementById("hero").addEventListener("click",e=>{
+  if(e.target.closest("#btn-back")) goAnchor();
+});
+
+/* keyboard */
+document.addEventListener("keydown",e=>{
+  if(document.querySelector(".sheet.open")){
+    if(e.key==="Escape") closeSheets();
+    return;
+  }
+  if(e.key==="ArrowRight"){ e.preventDefault(); select(state.sel+1); }
+  if(e.key==="ArrowLeft"){  e.preventDefault(); select(state.sel-1); }
+  if(e.key==="Home"){ e.preventDefault(); select(0); }
+  if(e.key==="End"){  e.preventDefault(); select(TRIP.length-1); }
+});
+
+/* swipe */
+let sx=0,sy=0,swiping=false;
+document.addEventListener("touchstart",e=>{
+  if(e.target.closest(".rail,.sheet,.dock,.top")) return;
+  sx=e.touches[0].clientX; sy=e.touches[0].clientY; swiping=true;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+  if(!swiping) return; swiping=false;
+  const dx=e.changedTouches[0].clientX-sx;
+  const dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.8){
+    select(state.sel + (dx<0?1:-1), true);
+  }
+},{passive:true});
+
+/* ============================================================
+   SHEETS
+   ============================================================ */
+const scrim=document.getElementById("scrim");
+let lastFocus=null;
+function openSheet(id){
+  lastFocus=document.activeElement;
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
+  document.getElementById(id).classList.add("open");
+  scrim.classList.add("open");
+  document.body.style.overflow="hidden";
+  const c=document.querySelector("#"+id+" [data-close]");
+  if(c) setTimeout(()=>c.focus(),60);
+}
+function closeSheets(){
+  const wasOpen=document.querySelector(".sheet.open");
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
+  scrim.classList.remove("open");
+  document.body.style.overflow="";
+  if(wasOpen && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  lastFocus=null;
+}
+scrim.addEventListener("click",closeSheets);
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeSheets));
+
+document.getElementById("btn-overview").addEventListener("click",()=>{
+  document.getElementById("overview-body").innerHTML=overviewHTML();
+  openSheet("sheet-overview");
+  requestAnimationFrame(()=>{
+    const row=document.querySelector("#overview-body .orow.today-row")||document.querySelector("#overview-body .orow.sel");
+    if(row) row.scrollIntoView({block:"center"});
+  });
+});
+document.getElementById("overview-body").addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]");
+  if(b){ select(Number(b.dataset.go),true); closeSheets(); }
+});
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function currentTheme(){
+  const set=document.documentElement.getAttribute("data-theme");
+  if(set) return set;
+  return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+}
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>';
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
+function syncThemeBtn(){
+  const b=document.getElementById("btn-theme");
+  const dark=currentTheme()==="dark";
+  b.innerHTML = dark?SUN:MOON;
+  b.setAttribute("aria-pressed", dark?"true":"false");
+  b.setAttribute("aria-label", dark?"Switch to light theme":"Switch to dark theme");
+}
+document.getElementById("btn-theme").addEventListener("click",()=>{
+  const next=currentTheme()==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("adn-theme",next);}catch(_){}
+  syncThemeBtn();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncThemeBtn);
+try{
+  const saved=localStorage.getItem("adn-theme");
+  if(saved) document.documentElement.setAttribute("data-theme",saved);
+}catch(_){}
+
+/* ============================================================
+   INSTALL — manifest injection + platform instructions
+   ============================================================ */
+
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  const g=document.getElementById("instrip-go"); if(g) g.textContent="Install";
+});
+
+function isStandalone(){
+  return matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true;
+}
+function platform(){
+  const ua=navigator.userAgent;
+  const iOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  if(iOS) return "ios";
+  if(/Android/.test(ua)) return "android";
+  return "desktop";
+}
+
+const INSTALL_STEPS={
+  ios:[
+    ['Open this page in <b>Safari</b>','Add to Home Screen only exists in Safari. If you are in Chrome or another browser, tap the <b>⋯</b> menu and choose “Open in Safari”.'],
+    ['Tap the <b>Share</b> button','The square with an arrow pointing up, at the bottom of the screen (or top-right on iPad).'],
+    ['Scroll down and tap <b>Add to Home Screen</b>','Then tap <b>Add</b> in the top right.'],
+    ['Done','It opens full-screen from your home screen, no browser bars.']
+  ],
+  android:[
+    ['Tap the <b>⋮</b> menu','Top right of Chrome.'],
+    ['Tap <b>Add to Home screen</b>','Or <b>Install app</b> if it appears.'],
+    ['Tap <b>Install</b>','It gets its own icon in your app drawer.'],
+    ['Done','Opens full-screen straight from your home screen.']
+  ],
+  desktop:[
+    ['Look for the install icon','A small ⊕ or screen-with-arrow icon at the right of Chrome or Edge’s address bar.'],
+    ['Or use the browser menu','<b>⋮ → Cast, save and share → Install page as app</b>, or <b>⋮ → Apps → Install this site as an app</b>.'],
+    ['On your phone instead','Open this same link on your phone and come back here — the steps change to match.']
+  ]
+};
+
+function installHTML(){
+  if(isStandalone()){
+    return '<div class="ins-note" style="margin-top:0"><b style="color:var(--ink)">Already installed.</b><br>'+
+           'You are running this from your home screen right now. Nothing more to do.</div>';
+  }
+  const p=platform();
+  const seg='<div class="seg" role="tablist">'+
+    ['ios','android','desktop'].map(k=>'<button role="tab" data-plat="'+k+'" class="'+(k===p?'on':'')+'">'+
+      (k==="ios"?"iPhone":k==="android"?"Android":"Computer")+'</button>').join("")+
+    '</div>';
+  return seg+'<div id="ins-steps">'+stepsHTML(p)+'</div>';
+}
+function stepsHTML(p){
+  let h="";
+  INSTALL_STEPS[p].forEach((s,i)=>{
+    h+='<div class="ins-step"><span class="ins-n">'+(i+1)+'</span><span class="ins-t"><b>'+s[0]+'</b><br>'+s[1]+'</span></div>';
+  });
+  h+='<div class="ins-note">It opens full-screen from the icon, with no browser bars — and once it has loaded '+
+     'once it works with no signal at all. Open it on wifi before you fly and it will be there in Seward.</div>';
+  return h;
+}
+
+async function showInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const {outcome}=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(outcome==="accepted"){ dismissStrip(); return; }
+  }
+  document.getElementById("install-body").innerHTML=installHTML();
+  openSheet("sheet-install");
+}
+function dismissStrip(){
+  document.getElementById("instrip").classList.add("hidden");
+  try{localStorage.setItem("adn-install-seen","1");}catch(_){}
+  const f=document.getElementById("foot");
+  if(!document.getElementById("foot-install")){
+    f.innerHTML='Swipe left or right to change day · <button class="linkbtn" id="foot-install">Add to home screen</button>';
+    document.getElementById("foot-install").addEventListener("click",showInstall);
+  }
+}
+document.getElementById("instrip-go").addEventListener("click",showInstall);
+document.getElementById("instrip-x").addEventListener("click",dismissStrip);
+document.getElementById("install-body").addEventListener("click",e=>{
+  const b=e.target.closest("[data-plat]");
+  if(!b) return;
+  document.querySelectorAll("#install-body .seg button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  document.getElementById("ins-steps").innerHTML=stepsHTML(b.dataset.plat);
+});
+
+(function initInstallStrip(){
+  let seen=false;
+  try{seen=localStorage.getItem("adn-install-seen")==="1";}catch(_){}
+  if(isStandalone()||seen) dismissStrip();
+  else document.getElementById("instrip").classList.remove("hidden");
+})();
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+state.ti=todayIndex();
+state.sel = state.ti>-1 ? state.ti : 0;
+buildRail();
+syncThemeBtn();
+render();
+
+function refreshToday(){
+  const t=todayIndex();
+  if(t===state.ti) return;
+  const wasAnchored = (state.ti>-1 && state.sel===state.ti) || state.ti===-1;
+  state.ti=t;
+  buildRail();
+  if(wasAnchored && t>-1) state.sel=t;
+  render();
+}
+setInterval(()=>{ tickCountdown(); refreshToday(); },1000);
+
+/* re-evaluate "today" when the app comes back to the foreground */
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible") refreshToday();
+});
+
+
+/* ============================================================
+   SERVICE WORKER — this is what makes it work with no signal
+   ============================================================ */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").then(reg=>{
+      reg.addEventListener("updatefound",()=>{
+        const nw=reg.installing;
+        if(!nw) return;
+        nw.addEventListener("statechange",()=>{
+          if(nw.state==="installed" && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+    }).catch(()=>{});
+    let reloading=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(reloading) return; reloading=true; location.reload();
+    });
+  });
+}
+function showUpdate(){
+  if(document.getElementById("upd")) return;
+  const el=document.createElement("div");
+  el.id="upd"; el.className="updbar";
+  el.innerHTML='<span>Itinerary updated.</span><button id="upd-go">Reload</button>';
+  document.body.appendChild(el);
+  document.getElementById("upd-go").addEventListener("click",()=>{
+    navigator.serviceWorker.getRegistration().then(r=>{
+      if(r&&r.waiting) r.waiting.postMessage({type:"SKIP_WAITING"});
+      else location.reload();
+    });
+  });
+}
+
+/* offline indicator */
+function netState(){
+  document.body.classList.toggle("offline", !navigator.onLine);
+}
+addEventListener("online",netState); addEventListener("offline",netState); netState();
+
+</script>
+</body>
+</html>
