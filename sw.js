@@ -1,6 +1,6 @@
 /* Sixteen Days North — offline cache.
    Bump CACHE when you change any file; old caches are dropped on activate. */
-const CACHE = "sdn-v3";
+const CACHE = "sdn-v4";
 const ASSETS = [
   "./",
   "index.html",

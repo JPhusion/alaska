@@ -839,24 +839,29 @@ function gateWorthChecking(no){
 /* Pull the gate out of the status page. Tolerant on purpose: the markup
    is not ours and will change. Anything unrecognised returns null. */
 function parseGate(html,from){
-  if(!html) return null;
+  if(!html||!from) return null;
   try{
-    /* 1. a JSON leg that names our origin airport and carries a gate */
-    const re=/\{[^{}]{0,600}?"([A-Za-z]*[Gg]ate)"\s*:\s*"([A-Za-z]?\d{1,3}[A-Za-z]?)"[^{}]{0,600}?\}/g;
-    let m;
-    while((m=re.exec(html))){
-      const chunk=html.slice(Math.max(0,m.index-400),m.index+m[0].length+400);
-      if(chunk.indexOf('"'+from+'"')>-1) return m[2];
-    }
-    /* 2. an explicit departure-gate field anywhere */
-    const dep=/"departure[A-Za-z]*[Gg]ate"\s*:\s*"([A-Za-z]?\d{1,3}[A-Za-z]?)"/.exec(html);
-    if(dep) return dep[1];
-    /* 3. visible text near the origin code */
-    const i=html.indexOf(from);
+    /* Unescape JSON that arrives backslash-escaped inside a <script>, so the
+       quoted JSON-LD and the SvelteKit data island match the same way. */
+    const s=html.replace(/\\"/g,'"').replace(/\\\//g,"/");
+    const F=from.replace(/[^A-Za-z]/g,"");
+    const g="([A-Za-z]?\\d{1,3}[A-Za-z]?)";
+    /* The status page lists one object per leg, each naming its own
+       departure station and gate. A codeshare stopover (e.g. AS73
+       SIT→JNU→ANC) therefore carries several gates — pick the one on the
+       leg that departs OUR origin, never just the first gate on the page. */
+    let re=new RegExp('(?:displayDepartureStation|departureStation|departureAirport)"?\\s*:\\s*"'+F+'"[\\s\\S]{0,700}?departure[A-Za-z]*[Gg]ate"?\\s*:\\s*"'+g+'"','i');
+    let m=re.exec(s);
+    if(m) return m[1];
+    /* Same, for a layout that prints the gate before the station code. */
+    re=new RegExp('departure[A-Za-z]*[Gg]ate"?\\s*:\\s*"'+g+'"[\\s\\S]{0,700}?(?:displayDepartureStation|departureStation|departureAirport)"?\\s*:\\s*"'+F+'"','i');
+    m=re.exec(s);
+    if(m) return m[1];
+    /* Visible DOM: a "Departure gate" label near our origin code. */
+    const i=s.indexOf(from);
     if(i>-1){
-      const near=html.slice(i,i+1500);
-      const t=/[Gg]ate\s*<[^>]*>\s*([A-Za-z]?\d{1,3}[A-Za-z]?)\s*</.exec(near)
-           || /[Gg]ate[:\s]+([A-Za-z]?\d{1,3}[A-Za-z]?)\b/.exec(near);
+      const near=s.slice(Math.max(0,i-400),i+1500);
+      const t=/[Dd]eparture gate[\s\S]{0,80}?([A-Za-z]?\d{1,3}[A-Za-z]?)\s*</.exec(near);
       if(t) return t[1];
     }
   }catch(_){}
