@@ -1,7 +1,8 @@
-# Sixteen Days North
+# Alaska
 
 The Honolulu → Alaska → Seattle itinerary (28 Aug – 12 Sep 2026) as an installable,
-offline-capable web app. Static files only — no build step.
+offline-capable web app. Plain document styling, system fonts, no build step —
+nothing is fetched from any third party at runtime.
 
 Live at **https://alaska.joshchans.com**
 
@@ -50,10 +51,29 @@ up the custom domain on first deploy.
 | `index.html` | The whole app — markup, styles, itinerary data and logic in one file |
 | `sw.js` | Service worker. Cache-first, so the app opens with no signal |
 | `manifest.webmanifest` | Makes it installable, sets the name and icons |
-| `fonts.css` + `fonts/` | Self-hosted Archivo, Instrument Sans, JetBrains Mono — nothing is fetched from Google at runtime |
 | `icons/` | Home-screen icons (192, 512, apple-touch) |
 | `CNAME` | Custom domain for GitHub Pages |
 | `.nojekyll` | Stops Pages running Jekyll over the files |
+
+## Weather, maps and gates
+
+`index.html` carries three extra layers, all of which fail soft:
+
+- **Weather.** Live forecast from Open-Meteo (no key, no account), cached in
+  `localStorage`. Beyond the 16-day forecast window — and whenever the network
+  is unavailable — it falls back to `WX_NORM`, ten-year averages baked into the
+  page from ERA5 reanalysis (2015–2024, ±3-day window per date).
+- **Maps.** Place names listed in `PLACES` become Google Maps links wherever
+  they appear. Add a place by adding one line to that object.
+- **Flight gates.** Alaska publishes gates on its own status page with no API
+  key, but a browser can't read another origin, so the lookup goes through the
+  CORS proxy named in `GATE_PROXY`. If the proxy, the page or the parse fails,
+  the card falls back to a tap-to-enter gate stored in this browser, plus a
+  direct link to the airline's status page. The countdown to departure,
+  boarding and door-close is pure client-side arithmetic and always works.
+
+Gate scraping is inherently brittle — `parseGate()` has three progressively
+looser strategies and returns `null` rather than guessing.
 
 ## Editing the itinerary
 
@@ -73,16 +93,9 @@ const TRIP = [
 - `leg` groups days in the "All days" sheet and labels the date chips
 - `date` must be the real local calendar date; "today" is matched against the phone's date
 
-**After any edit, bump the cache version in `sw.js`** (`sdn-v1` → `sdn-v2`) or installed
+**After any edit, bump the cache version in `sw.js`** (`sdn-v3` → `sdn-v4`) or installed
 phones will keep serving the old copy. On the next load with signal they'll show a
 "Itinerary updated — Reload" bar.
-
-Departure and arrival instants are two constants in `index.html`:
-
-```js
-const DEPART_UTC = Date.UTC(2026,7,28,10,40); // 28 Aug 8:40 pm Sydney
-const HOME_UTC   = Date.UTC(2026,8,12,20,50); // 13 Sep 6:50 am Sydney
-```
 
 ## Testing locally
 

@@ -3,539 +3,360 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sixteen Days North</title>
+<title>Alaska</title>
 <meta name="description" content="Honolulu, Alaska and Seattle — 28 Aug to 12 Sep 2026.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0B1211">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Alaska">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="stylesheet" href="fonts.css">
 <style>
 
 /* ============================================================
-   TOKENS — light is the base; dark redefines tokens only.
+   Plain document styling. White page, dark text, colour only
+   in three status dots. System type throughout — no webfonts.
    ============================================================ */
 :root{
-  --ground:#EFF3F2;
-  --surface:#FFFFFF;
-  --surface-2:#F6F9F8;
-  --ink:#14201E;
-  --ink-2:#3D4E4B;
-  --muted:#5C716D;
-  --line:#DBE4E1;
-  --line-strong:#C3D0CC;
-  --accent:#0F6A64;
-  --accent-soft:#DCEDEB;
-  --salmon:#A2452F;
-  --salmon-soft:#F7E5E0;
-  --aurora:#3D8A63;
-  --shadow:0 1px 2px rgba(20,32,30,.05), 0 8px 24px -12px rgba(20,32,30,.18);
-  --shadow-lift:0 2px 4px rgba(20,32,30,.06), 0 18px 40px -18px rgba(20,32,30,.28);
-
-  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-
-  --r:14px;
-  --pad:18px;
+  --bg:#FFFFFF;
+  --text:#37352F;
+  --text-2:#6B6A66;
+  --text-3:#8A8985;
+  --line:#E9E9E7;
+  --line-2:#F1F0EE;
+  --hover:#F1F1EF;
+  --panel:#F7F6F3;
+  --flight:#B0570A;
+  --booked:#2C6D91;
+  --now:#3B7157;
+  --sel:#EDECE9;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --ground:#0B1211;
-    --surface:#141F1D;
-    --surface-2:#1A2725;
-    --ink:#E8EEEC;
-    --ink-2:#C2D0CD;
-    --muted:#8CA09B;
-    --line:#233230;
-    --line-strong:#31433F;
-    --accent:#5BC7BB;
-    --accent-soft:#12302E;
-    --salmon:#EE9077;
-    --salmon-soft:#33201A;
-    --aurora:#7ACE9E;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
-    --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 18px 40px -18px rgba(0,0,0,.8);
+    --bg:#191919;
+    --text:#D4D4D4;
+    --text-2:#9B9B9B;
+    --text-3:#6F6F6F;
+    --line:#2F2F2F;
+    --line-2:#252525;
+    --hover:#252525;
+    --panel:#202020;
+    --flight:#E9954E;
+    --booked:#66A8D4;
+    --now:#5FB294;
+    --sel:#2A2A2A;
   }
 }
 :root[data-theme="dark"]{
-  --ground:#0B1211;
-  --surface:#141F1D;
-  --surface-2:#1A2725;
-  --ink:#E8EEEC;
-  --ink-2:#C2D0CD;
-  --muted:#8CA09B;
-  --line:#233230;
-  --line-strong:#31433F;
-  --accent:#5BC7BB;
-  --accent-soft:#12302E;
-  --salmon:#EE9077;
-  --salmon-soft:#33201A;
-  --aurora:#7ACE9E;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
-  --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 18px 40px -18px rgba(0,0,0,.8);
+  --bg:#191919;
+  --text:#D4D4D4;
+  --text-2:#9B9B9B;
+  --text-3:#6F6F6F;
+  --line:#2F2F2F;
+  --line-2:#252525;
+  --hover:#252525;
+  --panel:#202020;
+  --flight:#E9954E;
+  --booked:#66A8D4;
+  --now:#5FB294;
+  --sel:#2A2A2A;
 }
 
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;}
 body{
   margin:0;
-  background:var(--ground);
-  color:var(--ink);
-  font-family:var(--f-body);
+  background:var(--bg);
+  color:var(--text);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   font-size:16px;
-  line-height:1.5;
+  line-height:1.55;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;}
-:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px;}
-@media (prefers-reduced-motion: reduce){
-  *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-align:left;}
+:focus-visible{outline:2px solid var(--booked);outline-offset:2px;border-radius:3px;}
+@media (prefers-reduced-motion: reduce){*{transition-duration:.001ms !important;}}
+
+.page{max-width:700px;margin:0 auto;padding:0 20px calc(124px + env(safe-area-inset-bottom));}
+
+/* ---------- masthead ---------- */
+.mast{padding:26px 0 0;display:flex;align-items:baseline;gap:9px;}
+.mast b{font-size:14px;font-weight:600;color:var(--text-2);}
+.mast span{font-size:13px;color:var(--text-2);}
+.mast .net{color:var(--flight);display:none;}
+body.offline .mast .net{display:inline;}
+
+/* ---------- day heading ---------- */
+h1{
+  font-size:31px;line-height:1.22;font-weight:700;letter-spacing:-.02em;
+  margin:22px 0 0;text-wrap:balance;
+}
+.meta{margin:10px 0 0;color:var(--text-2);font-size:14.5px;line-height:1.45;}
+.meta .l1{display:flex;align-items:center;gap:7px;}
+.meta .l2{display:block;}
+.meta .sep{color:var(--text-3);}
+.lede{margin:14px 0 0;color:var(--text-2);font-size:15.5px;line-height:1.5;}
+
+/* ---------- flight strip ---------- */
+.fl{margin:11px 0 0;padding:11px 12px;border-radius:4px;background:var(--panel);}
+.flg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.flgate{font-size:16px;font-weight:600;}
+.flgate.none{font-weight:400;color:var(--text-2);font-size:14.5px;}
+.flsrc{font-size:11.5px;color:var(--text-2);}
+.flx{font-size:12.5px;color:var(--booked);font-weight:500;text-decoration:underline;
+  text-underline-offset:2px;padding:2px 0;}
+.flc{margin-top:7px;font-size:14px;color:var(--text-2);line-height:1.45;
+  font-variant-numeric:tabular-nums;}
+.flc b{color:var(--text);font-weight:600;}
+.flc .urgent{color:var(--flight);}
+.flc .gone{color:var(--text-2);font-weight:500;}
+.flc .far{color:var(--text-2);}
+.flm{margin-top:6px;font-size:12px;color:var(--text-2);line-height:1.45;}
+
+/* ---------- map links ---------- */
+a.pl{
+  color:inherit;text-decoration:underline;text-decoration-color:var(--text-3);
+  text-underline-offset:2.5px;text-decoration-thickness:1px;
+}
+a.pl:hover{text-decoration-color:var(--booked);color:var(--booked);}
+a.pl::after{
+  content:"";display:inline-block;width:.62em;height:.62em;margin-left:.22em;
+  vertical-align:baseline;opacity:.55;
+  background:currentColor;
+  -webkit-mask:var(--pin) center/contain no-repeat;
+          mask:var(--pin) center/contain no-repeat;
+}
+:root{
+  --pin:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="black" stroke-width="2.2"/><circle cx="12" cy="10" r="2.4" fill="black"/></svg>');
 }
 
-.shell{max-width:640px;margin:0 auto;padding:0 0 120px;position:relative;}
+/* ---------- weather ---------- */
+.wx{margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--line);}
+.wxh{display:flex;align-items:center;gap:13px;}
+.wxi{width:19px;height:19px;flex:none;color:var(--text-2);}
+.wxi.big{width:31px;height:31px;}
+.wxt{font-size:26px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.wxl{color:var(--text-2);font-weight:400;}
+.wxc{font-size:14.5px;color:var(--text-2);display:flex;flex-direction:column;gap:2px;line-height:1.3;}
+.wxf{font-size:12.5px;color:var(--text-2);font-variant-numeric:tabular-nums;}
+.wxs{margin-top:8px;font-size:13.5px;color:var(--text-2);line-height:1.5;}
+.wxsrc{margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.45;}
+.wxm{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;}
+.wxm .wxi{width:14px;height:14px;}
+.wxnote{font-size:12.5px;color:var(--text-2);line-height:1.45;padding:8px 8px 0;}
+.note{
+  margin:16px 0 0;padding:11px 13px;border-radius:4px;background:var(--panel);
+  color:var(--text-2);font-size:14px;line-height:1.5;
+}
 
-/* ---------- header ---------- */
-.top{
-  position:sticky;top:0;z-index:40;
-  background:color-mix(in srgb, var(--ground) 88%, transparent);
-  backdrop-filter:saturate(180%) blur(14px);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);
-  border-bottom:1px solid var(--line);
-  padding-top:env(safe-area-inset-top);
+/* ---------- dots ---------- */
+.dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  flex:none;vertical-align:1px;
 }
-.top-in{
-  display:flex;align-items:center;gap:12px;
-  padding:8px var(--pad);
-}
-.brand{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}
-.brand b{
-  font-family:var(--f-display);
-  font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
-  font-stretch:112%;
-  line-height:1.1;
-}
-.brand span{font-size:11.5px;color:var(--muted);letter-spacing:.03em;font-family:var(--f-mono);}
-.iconbtn{
-  width:44px;height:44px;flex:none;border-radius:13px;
-  border:1px solid var(--line);background:var(--surface);
-  display:grid;place-items:center;color:var(--ink-2);
-  transition:background .15s, border-color .15s, transform .1s;
-}
-.iconbtn:active{transform:scale(.94);}
-.iconbtn.on{background:var(--accent);border-color:var(--accent);color:var(--surface);}
-:root[data-theme="dark"] .iconbtn.on{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .iconbtn.on{color:#08110F;}}
-.iconbtn svg{width:19px;height:19px;display:block;}
+.dot.f{background:var(--flight);}
+.dot.b{background:var(--booked);}
+.dot.n{background:var(--now);}
 
-/* ---------- day rail ---------- */
-.rail-wrap{position:relative;border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--ground) 88%, transparent);}
-.rail{
-  display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;
-  padding:8px var(--pad) 10px;
-  scrollbar-width:none;
+/* ---------- blocks ---------- */
+.blocks{margin:26px 0 0;}
+.block{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line-2);}
+.block:last-child{border-bottom:none;margin-bottom:0;}
+.bhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.btime{
+  font-size:14px;color:var(--text-2);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
 }
-.rail::-webkit-scrollbar{display:none;}
-.chip{
-  scroll-snap-align:center;flex:none;
-  width:62px;padding:7px 3px 8px;border-radius:12px;
-  border:1px solid var(--line);background:var(--surface);
-  display:flex;flex-direction:column;align-items:center;gap:1px;
-  transition:border-color .15s, background .15s, transform .1s;
-  position:relative;
+.btag{
+  font-size:12.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
 }
-.chip:active{transform:scale(.95);}
-.chip .dn{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
-.chip .dd{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.05;font-stretch:105%;}
-.chip .dm{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;}
-.chip .dl{font-size:8.5px;line-height:1.15;color:var(--muted);max-width:52px;overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap;margin-top:2px;letter-spacing:.02em;}
-.chip[aria-selected="true"] .dl{color:inherit;opacity:.8;}
-.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);}
-:root[data-theme="dark"] .chip[aria-selected="true"]{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-selected="true"]{color:#08110F;}}
-.chip[aria-selected="true"] .dn,.chip[aria-selected="true"] .dm{color:inherit;opacity:.75;}
-.chip.is-today::after{
-  content:"";position:absolute;top:5px;right:6px;
-  width:6px;height:6px;border-radius:50%;background:var(--salmon);
+.btag.f{color:var(--flight);}
+.btag.b{color:var(--booked);}
+h2{font-size:18px;font-weight:600;line-height:1.35;margin:0;letter-spacing:-.005em;}
+.bhead h2{flex-basis:100%;}
+.block ul{margin:8px 0 0;padding:0;list-style:none;}
+.block li{
+  position:relative;padding:2px 0 2px 20px;font-size:15.5px;color:var(--text);line-height:1.55;
 }
-.chip[aria-selected="true"].is-today::after{background:var(--surface);}
-.chip.past{background:var(--surface-2);border-color:var(--line);}
-.chip.past .dd{color:var(--muted);}
-.chip[aria-selected="true"].past{background:var(--accent);border-color:var(--accent);}
-.chip[aria-selected="true"].past .dd{color:inherit;}
+.block li::before{
+  content:"";position:absolute;left:6px;top:.86em;
+  width:4px;height:4px;border-radius:50%;background:var(--text-3);
+}
 
-/* ---------- hero ---------- */
-.hero{margin:14px var(--pad);padding:16px 16px 15px;border-radius:20px;position:relative;overflow:hidden;
-  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);}
-.hero::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--aurora) 45%,var(--salmon));
-}
-.eyebrow{
-  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:10px;
-}
-.cd{display:flex;gap:6px;align-items:flex-end;}
-.cd-u{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;
-  background:var(--surface-2);border-radius:12px;padding:11px 2px 9px;}
-.cd-u b{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,8.2vw,38px);line-height:1;
-  font-variant-numeric:tabular-nums;font-stretch:108%;letter-spacing:-.02em;}
-.cd-u span{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);}
-.hero h1{
-  font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.18;
-  margin:12px 0 0;text-wrap:balance;font-stretch:104%;
-}
-.hero p.sub{margin:5px 0 0;color:var(--muted);font-size:13.5px;}
-.hero .route{
-  margin-top:14px;padding-top:13px;border-top:1px solid var(--line);
-  font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);
-  display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;
-}
-.hero .route i{color:var(--muted);font-style:normal;}
+/* ---------- prev / next ---------- */
+.pn{display:flex;gap:14px;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);}
+.pn button{flex:1;min-width:0;padding:4px 0;}
+.pn .k{display:block;font-size:12.5px;color:var(--text-2);margin-bottom:2px;}
+.pn .v{display:block;font-size:14.5px;color:var(--text-2);line-height:1.35;}
+.pn button:hover .v{color:var(--text);}
+.pn .n{text-align:right;}
+.pn button[disabled]{opacity:.35;pointer-events:none;}
 
-/* progress */
-.prog{margin-top:12px;}
-.prog-bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line);}
-.prog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--aurora));border-radius:99px;}
-.prog-lab{display:flex;justify-content:space-between;margin-top:7px;
-  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
-.hero.peek{padding:12px 14px;display:flex;align-items:center;gap:12px;}
-.hero.peek .peek-t{flex:1;min-width:0;}
-.hero.peek .peek-t b{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted);font-weight:500;}
-.hero.peek .peek-t span{display:block;font-size:14px;font-weight:600;margin-top:2px;line-height:1.25;}
-.back-today{
-  flex:none;padding:10px 13px;border-radius:11px;background:var(--salmon);color:#fff;
-  font-size:13px;font-weight:600;white-space:nowrap;min-height:44px;
+/* ---------- callout ---------- */
+.callout{
+  margin:24px 0 0;padding:12px 13px;border-radius:4px;background:var(--panel);
+  display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.5;
 }
-:root[data-theme="dark"] .back-today{color:#2A140E;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .back-today{color:#2A140E;}}
-
-/* install strip */
-.instrip{
-  margin:0 var(--pad) 10px;padding:12px 13px;border-radius:14px;
-  border:1px dashed var(--accent);background:var(--accent-soft);
-  display:flex;align-items:center;gap:12px;
-}
-.instrip svg{width:20px;height:20px;flex:none;color:var(--accent);}
-.instrip .it{flex:1;min-width:0;font-size:13.5px;line-height:1.35;}
-.instrip .it b{display:block;font-weight:600;}
-.instrip .it span{color:var(--muted);font-size:12.5px;}
-.instrip .go{
-  flex:none;min-height:44px;padding:10px 14px;border-radius:11px;background:var(--accent);color:var(--surface);
-  font-size:13px;font-weight:600;white-space:nowrap;
-}
-:root[data-theme="dark"] .instrip .go{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .instrip .go{color:#08110F;}}
-.instrip .x{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--muted);}
-.instrip.hidden{display:none;}
-.linkbtn{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;}
-
-/* ---------- day header ---------- */
-.dayhead{padding:4px var(--pad) 0;display:flex;align-items:flex-start;gap:12px;}
-.dayhead .grow{flex:1;min-width:0;}
-.kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
-.tag{
-  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  padding:3.5px 8px;border-radius:7px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
-}
-.tag.today{background:var(--salmon);border-color:var(--salmon);color:#fff;}
-:root[data-theme="dark"] .tag.today{color:#2A140E;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.today{color:#2A140E;}}
-.tag.leg{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
-.dayhead h2{
-  font-family:var(--f-display);font-weight:700;font-size:clamp(23px,6.4vw,29px);line-height:1.12;
-  margin:0;letter-spacing:-.015em;text-wrap:balance;font-stretch:104%;
-}
-.dayhead .date{margin:6px 0 0;color:var(--muted);font-size:13.5px;font-family:var(--f-mono);letter-spacing:.03em;}
-
-/* ---------- timeline ---------- */
-.tl{padding:14px var(--pad) 0;display:flex;flex-direction:column;gap:10px;}
-.blk{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-  padding:13px 14px;box-shadow:var(--shadow);position:relative;
-}
-.blk.flight{border-color:var(--salmon);background:linear-gradient(180deg,var(--salmon-soft),var(--surface) 60%);}
-.blk.book{border-color:var(--line-strong);}
-.blk.book::before{
-  content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--accent);
-}
-.blk.book{padding-left:18px;}
-.blk-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
-.blk.has-badge .blk-top{padding-right:62px;}
-.time{
-  font-family:var(--f-mono);font-weight:700;font-size:12px;letter-spacing:.02em;
-  color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;
-}
-.blk.flight .time{color:var(--salmon);}
-.blk h3{font-family:var(--f-body);font-weight:600;font-size:15.5px;margin:0;line-height:1.3;flex:1;min-width:140px;}
-.badge{
-  position:absolute;top:11px;right:11px;
-  font-family:var(--f-mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
-  padding:3.5px 7px;border-radius:6px;white-space:nowrap;
-}
-.badge.f{background:var(--salmon);color:#fff;}
-:root[data-theme="dark"] .badge.f{color:#2A140E;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.f{color:#2A140E;}}
-.badge.b{background:var(--accent);color:#fff;}
-:root[data-theme="dark"] .badge.b{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.b{color:#08110F;}}
-.blk ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
-.blk li{
-  position:relative;padding-left:15px;font-size:14px;color:var(--ink-2);line-height:1.45;
-}
-.blk li::before{
-  content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;
-  background:var(--line-strong);
-}
-.blk.flight li::before{background:var(--salmon);opacity:.6;}
-.blk.book li::before{background:var(--accent);opacity:.55;}
-
-/* ---------- day nav footer ---------- */
-.daynav{display:flex;gap:10px;padding:22px var(--pad) 0;}
-.daynav button{
-  flex:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;
-  padding:12px 10px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow);
-  transition:transform .1s, border-color .15s;
-}
-.daynav button:active{transform:scale(.98);}
-.daynav button[disabled]{opacity:.35;pointer-events:none;}
-.daynav .dir{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
-.daynav .lbl{font-size:13.5px;font-weight:600;line-height:1.25;}
-.daynav .next{text-align:right;}
+.callout .cx{flex:1;color:var(--text-2);}
+.callout .cx b{color:var(--text);font-weight:600;display:block;}
+.callout button.lnk{color:var(--booked);font-weight:500;white-space:nowrap;}
+.callout .close{color:var(--text-3);font-size:17px;line-height:1;padding:2px 4px;flex:none;}
+.callout.hidden{display:none;}
+.callout.steps{display:block;position:relative;padding-right:34px;}
+.callout.steps .close{position:absolute;top:9px;right:8px;}
+.callout ol{margin:8px 0;padding-left:20px;color:var(--text);}
+.callout li{margin:4px 0;}
 
 /* ---------- bottom bar ---------- */
-.dock{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;
-  padding:9px var(--pad) calc(9px + env(safe-area-inset-bottom));
-  background:color-mix(in srgb, var(--ground) 90%, transparent);
-  backdrop-filter:saturate(180%) blur(14px);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);
-  border-top:1px solid var(--line);
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--bg);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
 }
-.dock-in{max-width:640px;margin:0 auto;display:flex;gap:9px;}
-.dbtn{
-  flex:1;border-radius:13px;border:1px solid var(--line);background:var(--surface);
-  padding:11px 6px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;
-  font-size:13.5px;font-weight:600;box-shadow:var(--shadow);
-  transition:transform .1s, background .15s, opacity .15s;
+.bar-in{
+  max-width:700px;margin:0 auto;padding:0 8px;
+  display:flex;align-items:stretch;gap:2px;
 }
-.dbtn.narrow{flex:0 0 52px;padding:11px 0;}
-.dbtn[disabled]{opacity:.35;pointer-events:none;}
-.dbtn:active{transform:scale(.97);}
-.dbtn svg{width:16px;height:16px;flex:none;}
-.dbtn.prime{background:var(--accent);border-color:var(--accent);color:var(--surface);}
-:root[data-theme="dark"] .dbtn.prime{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dbtn.prime{color:#08110F;}}
-.dbtn.hidden{display:none;}
+.nav{
+  width:48px;flex:none;display:grid;place-items:center;color:var(--text-2);
+  border-radius:5px;
+}
+.nav:hover{background:var(--hover);}
+.nav[disabled]{opacity:.3;pointer-events:none;}
+.nav svg{width:17px;height:17px;}
+.pick{
+  flex:1;min-width:0;min-height:52px;display:flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:5px;font-size:15px;font-weight:500;
+}
+.pick:hover{background:var(--hover);}
+.pick .cv{color:var(--text-3);font-size:11px;}
+.jump{
+  flex:none;min-height:52px;padding:0 12px;display:flex;align-items:center;gap:6px;
+  border-radius:5px;font-size:14px;color:var(--now);font-weight:500;
+}
+.jump:hover{background:var(--hover);}
+.jump.hidden{display:none;}
 
-/* ---------- sheet ---------- */
+/* ---------- day list ---------- */
 .scrim{
-  position:fixed;inset:0;z-index:60;background:rgba(8,17,15,.55);
-  opacity:0;pointer-events:none;transition:opacity .2s;
-  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  position:fixed;inset:0;z-index:40;background:rgba(15,15,15,.32);
+  opacity:0;pointer-events:none;transition:opacity .18s;
 }
 .scrim.open{opacity:1;pointer-events:auto;}
-.sheet{
-  position:fixed;left:0;right:0;bottom:0;z-index:61;
-  max-height:86vh;display:flex;flex-direction:column;
-  background:var(--ground);border-radius:22px 22px 0 0;
-  border-top:1px solid var(--line);
-  transform:translateY(101%);transition:transform .26s cubic-bezier(.3,.8,.35,1);
-  box-shadow:var(--shadow-lift);
+.list{
+  position:fixed;left:0;right:0;bottom:0;z-index:41;
+  max-height:82vh;display:flex;flex-direction:column;
+  background:var(--bg);border-top:1px solid var(--line);
+  border-radius:10px 10px 0 0;
+  transform:translateY(101%);transition:transform .22s cubic-bezier(.3,.8,.35,1);
+  box-shadow:0 -8px 40px rgba(15,15,15,.14);
 }
-.sheet:not(.open){visibility:hidden;}
-.sheet.open{transform:translateY(0);}
-.sheet-in{max-width:640px;margin:0 auto;width:100%;display:flex;flex-direction:column;min-height:0;}
-.grab{width:38px;height:4px;border-radius:99px;background:var(--line-strong);margin:9px auto 3px;flex:none;}
-.sheet-head{display:flex;align-items:center;gap:12px;padding:8px var(--pad) 12px;flex:none;}
-.sheet-head h3{font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.05em;
-  text-transform:uppercase;margin:0;flex:1;font-stretch:108%;}
-.sheet-body{overflow-y:auto;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;}
+.list:not(.open){visibility:hidden;}
+.list.open{transform:translateY(0);}
+.list-in{max-width:700px;margin:0 auto;width:100%;display:flex;flex-direction:column;min-height:0;}
+.list-head{
+  display:flex;align-items:center;gap:12px;padding:15px 20px 11px;flex:none;
+  border-bottom:1px solid var(--line);
+}
+.list-head h3{font-size:14px;font-weight:600;color:var(--text-2);margin:0;flex:1;}
+.list-head .close{color:var(--text-3);font-size:19px;line-height:1;padding:4px 6px;}
+.list-body{overflow-y:auto;padding:8px 12px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;}
+.leg{
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);
+  padding:14px 8px 5px;
+}
+.row{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:9px 8px;border-radius:4px;
+}
+.row:hover{background:var(--hover);}
+.row.sel{background:var(--sel);}
+.row .rn{font-size:12.5px;color:var(--text-2);width:26px;flex:none;font-variant-numeric:tabular-nums;}
+.row .rt{flex:1;min-width:0;}
+.row .rt b{display:block;font-size:15px;font-weight:500;line-height:1.35;}
+.row .rt span{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);margin-top:2px;}
+.row .rd{display:flex;gap:4px;flex:none;}
+.legend{
+  display:flex;gap:16px;flex-wrap:wrap;padding:14px 8px 4px;margin-top:10px;
+  border-top:1px solid var(--line);font-size:12.5px;color:var(--text-2);
+}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
 
-/* overview list */
-.leggroup{margin-bottom:16px;}
-.leglab{
-  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-  padding:0 2px 7px;display:flex;align-items:center;gap:8px;
-}
-.leglab::after{content:"";flex:1;height:1px;background:var(--line);}
-.orow{
-  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
-  padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
-  margin-bottom:6px;transition:transform .1s,border-color .15s;
-}
-.orow:active{transform:scale(.985);}
-.orow .num{
-  font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--muted);
-  width:34px;flex:none;letter-spacing:.03em;
-}
-.orow .txt{flex:1;min-width:0;}
-.orow .txt b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;}
-.orow .txt span{display:block;font-size:12px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.02em;margin-top:2px;}
-.orow .marks{display:flex;gap:4px;flex:none;}
-.mk{width:7px;height:7px;border-radius:50%;}
-.mk.f{background:var(--salmon);}
-.mk.b{background:var(--accent);}
-.orow.sel{border-color:var(--accent);background:var(--accent-soft);}
-.orow.today-row .num{color:var(--salmon);}
-
-/* install sheet */
-.ins-step{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);}
-.ins-step:last-child{border-bottom:none;}
-.ins-n{
-  width:26px;height:26px;flex:none;border-radius:8px;background:var(--accent);color:var(--surface);
-  display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700;
-}
-:root[data-theme="dark"] .ins-n{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ins-n{color:#08110F;}}
-.ins-t{flex:1;font-size:14.5px;line-height:1.5;color:var(--ink-2);}
-.ins-t b{color:var(--ink);font-weight:600;}
-.ins-note{
-  margin-top:14px;padding:12px 13px;border-radius:12px;background:var(--surface-2);
-  border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5;
-}
-.seg{display:flex;gap:6px;padding:4px;background:var(--surface-2);border:1px solid var(--line);
-  border-radius:11px;margin-bottom:4px;}
-.seg button{flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);
-  transition:background .15s,color .15s;}
-.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);}
-
-.glyph{display:inline-grid;place-items:center;width:20px;height:20px;vertical-align:-4px;}
-.glyph svg{width:17px;height:17px;}
-
-.foot{padding:26px var(--pad) 0;text-align:center;color:var(--muted);font-size:11.5px;
-  font-family:var(--f-mono);letter-spacing:.05em;}
-
-@media (min-width:560px){
-  :root{--pad:24px;}
-  .cd-u{padding:14px 4px 11px;}
-}
-
-/* update / offline bars */
-.updbar{
+/* ---------- update bar ---------- */
+.upd{
   position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(78px + env(safe-area-inset-bottom));z-index:70;
+  bottom:calc(66px + env(safe-area-inset-bottom));z-index:50;
   display:flex;align-items:center;gap:12px;
-  background:var(--ink);color:var(--ground);
-  padding:10px 12px 10px 16px;border-radius:13px;box-shadow:var(--shadow-lift);
-  font-size:13.5px;max-width:calc(100% - 32px);
+  background:var(--text);color:var(--bg);
+  padding:9px 10px 9px 15px;border-radius:6px;font-size:14px;
+  box-shadow:0 6px 24px rgba(15,15,15,.22);
 }
-.updbar button{
-  background:var(--accent);color:var(--surface);font-weight:600;font-size:13px;
-  padding:8px 12px;border-radius:9px;min-height:36px;
-}
-:root[data-theme="dark"] .updbar button{color:#08110F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .updbar button{color:#08110F;}}
-body.offline .brand span::after{
-  content:" · offline";color:var(--salmon);
+.upd button{color:var(--bg);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+@media (min-width:640px){
+  h1{font-size:36px;}
+  .page{padding-left:32px;padding-right:32px;}
 }
 
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="top">
-    <div class="top-in">
-      <button class="iconbtn" id="btn-today-top" aria-label="Jump to today">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.9" fill="currentColor" stroke="none"/></svg>
-      </button>
-      <div class="brand">
-        <b>Sixteen Days North</b>
-        <span id="brand-sub">28 Aug – 12 Sep 2026</span>
-      </div>
-      <button class="iconbtn" id="btn-theme" aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
-      </button>
-    </div>
-    <div class="rail-wrap">
-      <div class="rail" id="rail" role="tablist" aria-label="Trip days"></div>
-    </div>
-  </header>
-
-  <section class="hero" id="hero"></section>
-
-  <div class="instrip hidden" id="instrip">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4.5 20h15"/></svg>
-    <span class="it"><b>Keep it on your home screen</b><span>Opens like an app, and works with no signal.</span></span>
-    <button class="go" id="instrip-go">How</button>
-    <button class="x" id="instrip-x" aria-label="Dismiss">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+<div class="page">
+  <div class="mast">
+    <b>Alaska</b><span>28 Aug – 12 Sep 2026</span><span class="net">· offline</span>
   </div>
 
-  <main id="day" role="tabpanel" tabindex="-1"></main>
+  <main id="day" tabindex="-1"></main>
 
-  <p class="foot" id="foot">Swipe left or right to change day</p>
+  <div class="callout hidden" id="callout">
+    <span class="cx"><b>Add it to your home screen</b>Opens like an app, and works with no signal.</span>
+    <button class="lnk" id="callout-go">How</button>
+    <button class="close" id="callout-x" aria-label="Dismiss">&times;</button>
+  </div>
 </div>
 
-<nav class="dock">
-  <div class="dock-in">
-    <button class="dbtn narrow" id="btn-prev" aria-label="Previous day">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg>
+<nav class="bar">
+  <div class="bar-in">
+    <button class="nav" id="prev" aria-label="Previous day">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg>
     </button>
-    <button class="dbtn prime" id="btn-today">Today</button>
-    <button class="dbtn narrow" id="btn-next" aria-label="Next day">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 16 12l-6.5 7"/></svg>
+    <button class="pick" id="pick" aria-haspopup="dialog">
+      <span id="pick-label">Day</span><span class="cv">▾</span>
     </button>
-    <button class="dbtn" id="btn-overview">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      All days
+    <button class="jump hidden" id="jump"><span class="dot n"></span>Today</button>
+    <button class="nav" id="next" aria-label="Next day">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 16 12l-6.5 7"/></svg>
     </button>
   </div>
 </nav>
 
 <div class="scrim" id="scrim"></div>
 
-<div class="sheet" id="sheet-overview" role="dialog" aria-modal="true" aria-label="All days">
-  <div class="sheet-in">
-    <div class="grab"></div>
-    <div class="sheet-head">
-      <h3>The whole trip</h3>
-      <button class="iconbtn" data-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+<div class="list" id="list" role="dialog" aria-modal="true" aria-label="All days">
+  <div class="list-in">
+    <div class="list-head">
+      <h3>All 16 days</h3>
+      <button class="close" data-close aria-label="Close">&times;</button>
     </div>
-    <div class="sheet-body" id="overview-body"></div>
-  </div>
-</div>
-
-<div class="sheet" id="sheet-install" role="dialog" aria-modal="true" aria-label="Install">
-  <div class="sheet-in">
-    <div class="grab"></div>
-    <div class="sheet-head">
-      <h3>Put it on your phone</h3>
-      <button class="iconbtn" data-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div class="sheet-body" id="install-body"></div>
+    <div class="list-body" id="list-body"></div>
   </div>
 </div>
 <script>
 "use strict";
-
-
-/* ============================================================
-   TRIP DATA — transcribed from the itinerary
-   kind: "plan" | "flight" | "book"
-   ============================================================ */
 const TRIP = [
-{n:1,date:"2026-08-28",leg:"Honolulu",title:"Sydney → Honolulu → Juneau",sub:"Pearl Harbor on the long layover",blocks:[
-  {kind:"flight",t:"10:40 am",h:"Arrive Honolulu",items:["Immigration","Baggage claim","Customs","Re-check luggage for reconnecting bags","SmarteCarte lockers for hand-carry storage — ground level near baggage claim #18 / information counter"]},
+{n:1,loc:"honolulu",date:"2026-08-28",leg:"Honolulu",title:"Sydney → Honolulu → Juneau",sub:"Pearl Harbor on the long layover",blocks:[
+  {kind:"flight",t:"10:40 am",fno:"AS852",h:"AS852 Sydney → Honolulu",items:["Airbus A330-200, operated by Hawaiian","Immigration","Baggage claim","Customs","Re-check luggage for reconnecting bags","SmarteCarte lockers for hand-carry storage — ground level near baggage claim #18 / information counter"]},
   {kind:"plan",t:"12:30 pm",h:"Leave the airport",items:["Taxi or Uber to Pearl Harbor, 15–20 min"]},
   {kind:"book",h:"Pearl Harbor",items:["USS Arizona Memorial — booked for 1 pm and 2 pm","USS Missouri Battleship — closes 4 pm, only doable if we make the 1 pm Arizona"]},
   {kind:"plan",t:"5:00 – 6:30 pm",h:"Back at the airport",items:["Dinner","Pick up the stored luggage"]},
-  {kind:"flight",t:"11:30 pm",h:"Depart for Juneau",items:["Layover Seattle 8:13 am (+1) → 9:57 am","Arrive Juneau 11:35 am"]}
+  {kind:"flight",t:"11:30 pm",fno:"AS900",h:"AS900 Honolulu → Seattle",items:["Airbus A330-200, operated by Hawaiian","Arrives Seattle 8:13 am on Sat 29 Aug","Then AS208 Seattle 9:57 am → Juneau 11:35 am"]}
 ]},
-{n:2,date:"2026-08-29",leg:"Juneau",title:"Mendenhall Glacier",sub:"Land at 11:35 am, straight out to the ice",blocks:[
-  {kind:"flight",t:"11:35 am",h:"Arrive Juneau"},
+{n:2,loc:"juneau",date:"2026-08-29",leg:"Juneau",title:"Mendenhall Glacier",sub:"Land at 11:35 am, straight out to the ice",blocks:[
+  {kind:"flight",t:"9:57 – 11:35 am",fno:"AS208",h:"AS208 Seattle → Juneau",items:["Boeing 737 MAX 8"]},
   {kind:"book",t:"12:30 pm",h:"Pick up rental car",items:["Juneau Airport, reserved for 2 days"]},
   {kind:"book",h:"Check in — Best Western Country Lane Inn",items:["Breakfast included, laundry available"]},
   {kind:"plan",h:"Lunch"},
@@ -543,7 +364,7 @@ const TRIP = [
   {kind:"plan",h:"Steep Creek & St. Therese",items:["Walk back to the carpark, entrance from the other side","Steep Creek Boardwalk — bears catching salmon, better chance in the evening","National Shrine of St. Therese — slim chance of humpbacks from behind the chapel, ~30 min from Mendenhall"]},
   {kind:"plan",t:"Evening",h:"Dinner in downtown Juneau"}
 ]},
-{n:3,date:"2026-08-30",leg:"Juneau",title:"Glacier helicopter & dog sledding",sub:"The big one",blocks:[
+{n:3,loc:"juneau",date:"2026-08-30",leg:"Juneau",title:"Glacier helicopter & dog sledding",sub:"The big one",blocks:[
   {kind:"plan",h:"Breakfast at the hotel"},
   {kind:"book",t:"9:45 am – 12:45 pm",h:"Coastal Helicopters — Glacier + Dog Sledding",items:["90 minute tour, hotel pick-up at 10 am","Temperature averages 15–20° cooler than the ground","Layered clothing, hats, gloves and sunglasses required","Glacier over-boots supplied; rain jackets and pants available","No bags allowed"]},
   {kind:"plan",t:"1:30 – 2:30 pm",h:"Lunch downtown"},
@@ -551,53 +372,53 @@ const TRIP = [
   {kind:"plan",t:"3:30 – 6:30 pm",h:"Downtown Juneau",items:["Juneau Sea Walk","Tahku Whale Fountain","Waterfront stroll","Shops and a city walk","Optional: Treadwell Mine Ruins on Douglas Island, 10 min from downtown"]},
   {kind:"plan",t:"Evening",h:"Dinner, then return the car",items:["Optional: Gold Creek Salmon Bake — last sitting 6 pm, US$79 pp, 2 hrs","Return the rental car"]}
 ]},
-{n:4,date:"2026-08-31",leg:"Seward",title:"Juneau → Anchorage → Seward",sub:"Turnagain Arm the whole way down",blocks:[
-  {kind:"flight",t:"7:35 – 9:28 am",h:"AS73 Juneau → Anchorage",items:["Seats 18A, 18B, 18C"]},
+{n:4,loc:"seward",date:"2026-08-31",leg:"Seward",title:"Juneau → Anchorage → Seward",sub:"Turnagain Arm the whole way down",blocks:[
+  {kind:"flight",t:"7:35 – 9:28 am",fno:"AS73",h:"AS73 Juneau → Anchorage",items:["Seats 18A, 18B, 18C","Boeing 737-700","Aircraft arrives from Sitka — inbound delays carry over"]},
   {kind:"book",t:"10:00 am",h:"Pick up rental car",items:["Anchorage Airport, reserved for 3 days"]},
   {kind:"plan",h:"Drive to Seward — 2.5 hrs without stops",items:["Potter Marsh — elevated boardwalk, 800 m, good chance of salmon and moose, allow 45 min","Beluga Point — scenic Turnagain Arm, 15 min","Girdwood for lunch: Chair 5 Restaurant, casual pub food","Alyeska Resort to look around, tram $48 (optional)","Portage Lake / Glacier / Williwaw Fish Viewing Platform"]},
   {kind:"book",h:"Check in — Alaska Creekside Cabins",items:["2 nights, no meals included"]},
   {kind:"plan",h:"Seward",items:["Exit Glacier, if time allows — otherwise on the way back to Anchorage","Walk around Resurrection Bay, find parking for tomorrow's cruise","Shop at Safeway for breakfast, dinner and snacks","Dinner in the cabin, or Le Barn Apetit Creperie"]}
 ]},
-{n:5,date:"2026-09-01",leg:"Seward",title:"Kenai Fjords cruise",sub:"7.5 hours out among the glaciers",blocks:[
+{n:5,loc:"seward",date:"2026-09-01",leg:"Seward",title:"Kenai Fjords cruise",sub:"7.5 hours out among the glaciers",blocks:[
   {kind:"book",t:"9:30 am – 5:00 pm",h:"Kenai Fjords Cruise",items:["Meeting point: 1412 4th Ave, Seward","Glaciers, wildlife viewing, fjord scenery","Lunch included — 2 turkey and 1 beef sandwich ordered","Dress in layers: rain-proof gear, hats, gloves, rubber-soled shoes","Parking across the street from Harbor 360 Hotel — North Parking Lot, $10"]},
   {kind:"plan",t:"Evening",h:"Seward",items:["Walk around Resurrection Bay","Dinner in Seward"]}
 ]},
-{n:6,date:"2026-09-02",leg:"Anchorage",title:"Seward → Anchorage",sub:"Salmon stops the whole way north",blocks:[
+{n:6,loc:"anchorage",date:"2026-09-02",leg:"Anchorage",title:"Seward → Anchorage",sub:"Salmon stops the whole way north",blocks:[
   {kind:"plan",h:"Scenic stops",items:["Exit Glacier, if we missed it on the way in","Salmon viewing at Moose Creek","Tern Lake — photo stop","Moose Pass — coffee and a stretch"]},
   {kind:"plan",h:"Tern Lake salmon platform (backup if no luck at Moose Creek)",items:["Drive north on the Seward Highway","Reach the Tern Lake / Sterling Highway junction","Turn into the Tern Lake Day Use Area, west of the junction","Park at the day-use area and follow signs toward the lake and restrooms","The fish-viewing platform is beside the lake, overlooking Dave's Creek where salmon spawn"]},
   {kind:"plan",h:"Anchorage",items:["Point Woronzof overlook","Walk around downtown","Dinner: F Street Station, or 49th State Brewing"]},
   {kind:"book",h:"Check in — Comfort Suites Anchorage Int. Airport",items:["1 night, breakfast included"]}
 ]},
-{n:7,date:"2026-09-03",leg:"Chena Hot Springs",title:"North to Chena Hot Springs",sub:"First aurora attempt tonight",blocks:[
+{n:7,loc:"chena",date:"2026-09-03",leg:"Chena Hot Springs",title:"North to Chena Hot Springs",sub:"First aurora attempt tonight",blocks:[
   {kind:"plan",h:"Return the rental car at Anchorage Airport"},
-  {kind:"flight",t:"10:02 – 11:05 am",h:"AS226 Anchorage → Fairbanks"},
+  {kind:"flight",t:"10:02 – 11:05 am",fno:"AS226",h:"AS226 Anchorage → Fairbanks",items:["Boeing 737-900ER, sometimes a MAX 8 or MAX 9"]},
   {kind:"book",t:"12:00 pm",h:"Pick up rental car — Budget, Fairbanks",items:["Reserved for 3 days"]},
   {kind:"plan",h:"Lunch in downtown Fairbanks",items:["Option: The Chowder House"]},
   {kind:"plan",h:"Drive to Chena Hot Springs — 1.5 hrs",items:["North Pole / Santa Claus House — ~20 min from downtown","Alyeska Pipeline Viewing Point — ~30 min from North Pole","Chena Hot Springs — ~1 hr 10 min from the pipeline"]},
   {kind:"book",h:"Check in — Chena Hot Springs",items:["No meals included, laundry may be available"]},
   {kind:"plan",t:"Evening",h:"Aurora attempt #1",items:["Hot springs soak, then rest before the aurora","Dinner"]}
 ]},
-{n:8,date:"2026-09-04",leg:"Chena Hot Springs",title:"Aurora night at Charlie Dome",sub:"Late one — back at 3:30 am",blocks:[
+{n:8,loc:"chena",date:"2026-09-04",leg:"Chena Hot Springs",title:"Aurora night at Charlie Dome",sub:"Late one — back at 3:30 am",blocks:[
   {kind:"plan",h:"Slow start",items:["Sleep in","Brunch"]},
   {kind:"plan",h:"Around the resort",items:["Aurora Ice Museum","ATV riding","Early dinner, then rest before the tour"]},
   {kind:"book",t:"10:30 pm – 3:30 am",h:"Aurora Viewing Tour — Charlie Dome",items:["Meet at the activity centre 15 min before the tour starts","Bring warm clothes, snacks and water","Tell the guide if you need extra warm gear","20–30 min each way to the destination"]}
 ]},
-{n:9,date:"2026-09-05",leg:"Chena Hot Springs",title:"Buffer day",sub:"Spare night for the aurora if we need it",blocks:[
+{n:9,loc:"chena",date:"2026-09-05",leg:"Chena Hot Springs",title:"Buffer day",sub:"Spare night for the aurora if we need it",blocks:[
   {kind:"plan",h:"Free day",items:["Sleep in","Brunch","Relax at the resort or explore around","Optional: Chena River Recreation Area"]},
   {kind:"plan",t:"Night",h:"Final aurora backup attempt"}
 ]},
-{n:10,date:"2026-09-06",leg:"To Seattle",title:"Fairbanks → Seattle",sub:"Four hours to fill before the flight",blocks:[
+{n:10,loc:"fairbanks",date:"2026-09-06",leg:"To Seattle",title:"Fairbanks → Seattle",sub:"Four hours to fill before the flight",blocks:[
   {kind:"plan",h:"Check out",items:["Breakfast","Check out of the resort","Return the rental car before 12 pm"]},
   {kind:"plan",h:"4 hr gap before departure",items:["Option 1: Pioneer Park","Option 2: Pike's Landing"]},
-  {kind:"flight",t:"4:01 – 8:45 pm",h:"AS242 Fairbanks → Seattle",items:["Walk out the door from baggage claim, look up and check the gate number","Send Thomas the gate number","Estimate home by 10 pm"]}
+  {kind:"flight",t:"4:01 – 8:45 pm",fno:"AS242",h:"AS242 Fairbanks → Seattle",items:["Boeing 737-900ER or 737 MAX 9","Walk out the door from baggage claim, look up and check the gate number","Send Thomas the gate number","Estimate home by 10 pm"]}
 ]},
-{n:11,date:"2026-09-07",leg:"Seattle",title:"Boeing day",sub:"US Labor Day",blocks:[
+{n:11,loc:"seattle",date:"2026-09-07",leg:"Seattle",title:"Boeing day",sub:"US Labor Day",blocks:[
   {kind:"plan",t:"8:45 – 9:00 am",h:"Leave home",items:["Approx. 45 min drive"]},
   {kind:"book",t:"11:00 am – 12:30 pm",h:"Boeing Future of Flight",items:["Check in at the service desk at least 30 min before the tour","Sky Deck","Boeing Everett Factory Tour","Future of Flight Gallery","Boeing Store","Revisit the Sky Deck at 3:30 pm"]},
   {kind:"plan",h:"Bellevue",items:["Bellevue Square Mall if we arrive early"]},
   {kind:"book",t:"7:00 pm",h:"Dinner — Fogo de Chão",items:["Brazilian steakhouse"]}
 ]},
-{n:12,date:"2026-09-08",leg:"Seattle",title:"Seattle city day",sub:"Tight schedule — watch the leave-by times",blocks:[
+{n:12,loc:"seattle",date:"2026-09-08",leg:"Seattle",title:"Seattle city day",sub:"Tight schedule — watch the leave-by times",blocks:[
   {kind:"plan",t:"8:45 am",h:"Leave to pick up Clara",items:["At Clara's by 9:20 am"]},
   {kind:"plan",t:"9:40 am",h:"Bruce Lee memorial site",items:["20 min, leave by 10 am"]},
   {kind:"plan",t:"10:20 am",h:"Kerry Park",items:["Photos, 10 min, leave by 10:30 am"]},
@@ -605,511 +426,848 @@ const TRIP = [
   {kind:"book",t:"2:30 pm",h:"Microsoft HQ tour"},
   {kind:"plan",t:"Evening",h:"Dinner — Castilla, Bellevue",items:["Tapas"]}
 ]},
-{n:13,date:"2026-09-09",leg:"Vancouver",title:"Day trip to Vancouver",sub:"7:30 am out, back by 10 pm",blocks:[
+{n:13,loc:"vancouver",date:"2026-09-09",leg:"Vancouver",title:"Day trip to Vancouver",sub:"7:30 am out, back by 10 pm",blocks:[
   {kind:"plan",t:"7:30 am",h:"Leave home",items:["Pick up Clara first"]},
   {kind:"plan",t:"11:00 am",h:"First stop Richmond — brunch"},
   {kind:"plan",h:"Around Vancouver",items:["Queen Elizabeth Park","Canada Place","Gastown Steam Clock","Stanley Park","Granville Island"]},
   {kind:"plan",t:"Evening",h:"Back to Richmond for dinner",items:["Leave Richmond by 7:00 – 7:30 pm"]}
 ]},
-{n:14,date:"2026-09-10",leg:"Seattle",title:"Space Needle & the glass museum",sub:"Easy day downtown",blocks:[
+{n:14,loc:"seattle",date:"2026-09-10",leg:"Seattle",title:"Space Needle & the glass museum",sub:"Easy day downtown",blocks:[
   {kind:"plan",h:"Morning",items:["Aunty Jean Cemetery"]},
   {kind:"plan",h:"Seattle Center",items:["Space Needle","Chihuly Garden and Glass Museum"]},
   {kind:"plan",h:"Lunch",items:["Option: Tsuki Shokudo Izakaya"]},
   {kind:"plan",h:"Afternoon",items:["Amazon Spheres","Option: Gene Coulon Park / Boeing"]},
   {kind:"plan",t:"Evening",h:"Dinner in Bellevue",items:["Exit Five Korean BBQ","or Pumpkin Rice, Ginza"]}
 ]},
-{n:15,date:"2026-09-11",leg:"Seattle",title:"Museum of Flight & last dinner",sub:"Pack tonight — the car leaves at 4:30 am",blocks:[
+{n:15,loc:"seattle",date:"2026-09-11",leg:"Seattle",title:"Museum of Flight & last dinner",sub:"Pack tonight — the car leaves at 4:30 am",blocks:[
   {kind:"plan",h:"Out for the day",items:["Troll","Boeing Museum of Flight","TNT — buy the birthday cake"]},
   {kind:"plan",t:"Evening",h:"Dinner with Thomas's family",items:["Royal Kitchen, Bellevue"]},
   {kind:"plan",h:"Packing"},
   {kind:"flight",t:"4:30 am",h:"Leave home for the airport",items:["This is 4:30 am on Sat 12 Sep — see Day 16"]}
 ]},
-{n:16,date:"2026-09-12",leg:"Home",title:"Seattle → Honolulu → Sydney",sub:"Long way home",blocks:[
+{n:16,loc:"seattle",date:"2026-09-12",leg:"Home",title:"Seattle → Honolulu → Sydney",sub:"Long way home",blocks:[
   {kind:"flight",t:"4:30 am",h:"Leave home for the airport"},
-  {kind:"flight",t:"7:20 am",h:"AS821 Seattle → Honolulu",items:["Arrive Honolulu 10:47 am"]},
-  {kind:"flight",t:"12:00 pm",h:"AS851 Honolulu → Sydney",items:["Arrive Sydney 6:50 am (+1)"]}
+  {kind:"flight",t:"7:20 am",fno:"AS821",h:"AS821 Seattle → Honolulu",items:["Airbus A330-200","Arrive Honolulu 10:47 am"]},
+  {kind:"flight",t:"12:00 pm",fno:"AS851",h:"AS851 Honolulu → Sydney",items:["Airbus A330-200","Arrive Sydney 6:50 PM on Sun 13 Sep — the itinerary PDF says 6:50 am, which is wrong by 12 hours"]}
 ]}
 ];
 
-/* Fixed instants (UTC) */
-const DEPART_UTC = Date.UTC(2026,7,28,10,40);  /* 28 Aug 2026, 8:40 pm Sydney */
-const HOME_UTC   = Date.UTC(2026,8,12,20,50);  /* lands Sydney 6:50 am, 13 Sep 2026 */
+const WX_NAME={"honolulu":"Honolulu","juneau":"Juneau","seward":"Seward","anchorage":"Anchorage","chena":"Chena Hot Springs","fairbanks":"Fairbanks","seattle":"Seattle","vancouver":"Vancouver"};
+/* 10-year averages (ERA5, 2015-2024, +/-3 day window) — the offline fallback. */
+const WX_NORM={"honolulu":{"08-28":[29,24,39],"08-29":[29,24,34],"08-30":[29,24,30],"08-31":[29,24,30],"09-01":[29,24,29],"09-02":[29,24,27],"09-03":[29,24,23],"09-04":[29,24,19],"09-05":[29,24,19],"09-06":[29,24,23],"09-07":[29,24,24],"09-08":[29,24,23],"09-09":[29,24,26],"09-10":[29,24,31],"09-11":[29,24,34],"09-12":[29,24,39]},"juneau":{"08-28":[16,11,73],"08-29":[16,10,70],"08-30":[16,10,70],"08-31":[16,10,67],"09-01":[16,10,67],"09-02":[16,10,64],"09-03":[16,10,64],"09-04":[15,10,67],"09-05":[15,10,70],"09-06":[16,10,71],"09-07":[16,10,71],"09-08":[16,10,67],"09-09":[15,10,70],"09-10":[15,9,70],"09-11":[14,9,64],"09-12":[14,9,61]},"seward":{"08-28":[15,10,61],"08-29":[15,10,59],"08-30":[15,10,54],"08-31":[15,10,59],"09-01":[15,10,64],"09-02":[15,9,66],"09-03":[14,9,69],"09-04":[14,9,69],"09-05":[14,9,71],"09-06":[14,9,73],"09-07":[14,9,69],"09-08":[14,9,64],"09-09":[14,9,69],"09-10":[14,8,66],"09-11":[14,8,67],"09-12":[13,8,70]},"anchorage":{"08-28":[17,10,51],"08-29":[16,9,51],"08-30":[16,9,46],"08-31":[16,9,44],"09-01":[16,9,49],"09-02":[16,9,53],"09-03":[16,9,57],"09-04":[15,9,56],"09-05":[15,9,57],"09-06":[15,9,61],"09-07":[15,8,60],"09-08":[15,8,60],"09-09":[14,8,60],"09-10":[14,8,60],"09-11":[14,8,60],"09-12":[14,8,63]},"chena":{"08-28":[14,7,54],"08-29":[14,6,50],"08-30":[13,6,49],"08-31":[13,6,43],"09-01":[14,6,44],"09-02":[13,6,47],"09-03":[13,6,43],"09-04":[13,5,41],"09-05":[13,5,40],"09-06":[13,5,39],"09-07":[13,5,43],"09-08":[13,5,44],"09-09":[13,4,44],"09-10":[13,4,46],"09-11":[12,4,47],"09-12":[12,4,46]},"fairbanks":{"08-28":[16,8,47],"08-29":[15,8,46],"08-30":[15,7,40],"08-31":[15,7,36],"09-01":[15,7,36],"09-02":[15,7,40],"09-03":[15,7,34],"09-04":[15,7,37],"09-05":[15,7,36],"09-06":[15,6,36],"09-07":[15,6,37],"09-08":[14,6,39],"09-09":[14,6,36],"09-10":[14,6,37],"09-11":[14,6,36],"09-12":[14,5,34]},"seattle":{"08-28":[23,14,27],"08-29":[23,14,30],"08-30":[23,14,29],"08-31":[23,14,26],"09-01":[23,14,24],"09-02":[22,14,23],"09-03":[23,14,20],"09-04":[23,14,20],"09-05":[23,14,19],"09-06":[23,14,20],"09-07":[23,14,21],"09-08":[23,14,24],"09-09":[23,14,27],"09-10":[22,14,29],"09-11":[22,14,27],"09-12":[22,13,31]},"vancouver":{"08-28":[21,14,26],"08-29":[21,14,27],"08-30":[21,14,24],"08-31":[20,14,27],"09-01":[20,14,29],"09-02":[20,14,27],"09-03":[21,14,26],"09-04":[21,14,23],"09-05":[21,14,29],"09-06":[20,14,30],"09-07":[21,14,27],"09-08":[21,14,29],"09-09":[20,14,31],"09-10":[20,14,33],"09-11":[19,13,37],"09-12":[19,13,34]}};
 
-const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const DAYS_S=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+/* ============================================================
+   WEATHER
+   Live forecast from Open-Meteo when there is signal, cached in
+   localStorage so it survives going offline. When neither is
+   available it falls back to WX_NORM — 10-year averages for the
+   date, which are always present and never go stale.
+   ============================================================ */
 
-function parts(iso){const [y,m,d]=iso.split("-").map(Number);return {y,m:m-1,d};}
-function dObj(iso){const p=parts(iso);return new Date(p.y,p.m,p.d);}
-function localISO(dt){
-  return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+const WX_COORD={
+  honolulu:[21.3069,-157.8583], juneau:[58.3019,-134.4197],
+  seward:[60.1042,-149.4422],   anchorage:[61.2181,-149.9003],
+  chena:[65.05,-146.05],        fairbanks:[64.8378,-147.7164],
+  seattle:[47.6062,-122.3321],  vancouver:[49.2827,-123.1207]
+};
+const WX_KEYS=Object.keys(WX_COORD);
+const WX_TTL=3*3600*1000;
+
+/* WMO weather codes → a glyph family and a plain-English label. */
+const WX_CODE={
+  0:["sun","Clear"],1:["sun","Mainly clear"],2:["part","Partly cloudy"],3:["cloud","Overcast"],
+  45:["fog","Fog"],48:["fog","Freezing fog"],
+  51:["driz","Light drizzle"],53:["driz","Drizzle"],55:["driz","Heavy drizzle"],
+  56:["driz","Freezing drizzle"],57:["driz","Freezing drizzle"],
+  61:["rain","Light rain"],63:["rain","Rain"],65:["rain","Heavy rain"],
+  66:["rain","Freezing rain"],67:["rain","Freezing rain"],
+  71:["snow","Light snow"],73:["snow","Snow"],75:["snow","Heavy snow"],77:["snow","Snow grains"],
+  80:["rain","Light showers"],81:["rain","Showers"],82:["rain","Heavy showers"],
+  85:["snow","Snow showers"],86:["snow","Heavy snow showers"],
+  95:["storm","Thunderstorm"],96:["storm","Thunderstorm, hail"],99:["storm","Thunderstorm, hail"]
+};
+const WX_SVG={
+  sun:'<circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>',
+  part:'<circle cx="9" cy="8.6" r="3.5"/><path d="M9 1.9v1.9M2.3 8.6h1.9M4.3 3.9l1.3 1.3M13.7 3.9l-1.3 1.3"/><path d="M8.4 20.5h8.9a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.5 1.2 3 3 0 0 0 .2 6z"/>',
+  cloud:'<path d="M7.4 19.5h9.4a3.8 3.8 0 0 0 .4-7.6 5.3 5.3 0 0 0-10.1 1.3 3.2 3.2 0 0 0 .3 6.3z"/>',
+  fog:'<path d="M7.4 14.5h9.4a3.8 3.8 0 0 0 .4-7.6 5.3 5.3 0 0 0-10.1 1.3 3.2 3.2 0 0 0 .3 6.3z"/><path d="M4.5 18h15M6.5 21.2h11"/>',
+  driz:'<path d="M7.4 15h9.4a3.8 3.8 0 0 0 .4-7.6A5.3 5.3 0 0 0 7.1 8.7a3.2 3.2 0 0 0 .3 6.3z"/><path d="M9 18.4v1.4M13 18.4v1.4M17 18.4v1.4"/>',
+  rain:'<path d="M7.4 14.4h9.4a3.8 3.8 0 0 0 .4-7.6A5.3 5.3 0 0 0 7.1 8.1a3.2 3.2 0 0 0 .3 6.3z"/><path d="M8.6 17.4l-1.2 3.2M12.6 17.4l-1.2 3.2M16.6 17.4l-1.2 3.2"/>',
+  snow:'<path d="M7.4 14.4h9.4a3.8 3.8 0 0 0 .4-7.6A5.3 5.3 0 0 0 7.1 8.1a3.2 3.2 0 0 0 .3 6.3z"/><path d="M9 18.2v2.6M7.9 18.9l2.2 1.3M10.1 18.9l-2.2 1.3M15 18.2v2.6M13.9 18.9l2.2 1.3M16.1 18.9l-2.2 1.3"/>',
+  storm:'<path d="M7.4 13.9h9.4a3.8 3.8 0 0 0 .4-7.6A5.3 5.3 0 0 0 7.1 7.6a3.2 3.2 0 0 0 .3 6.3z"/><path d="M13.2 16.4l-3.4 3.6h3.4l-1.4 2.6"/>'
+};
+function wxIcon(fam,cls){
+  return '<svg class="wxi '+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+         'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+         (WX_SVG[fam]||WX_SVG.cloud)+'</svg>';
 }
-function fullDate(iso){const dt=dObj(iso);return DAYS[dt.getDay()]+", "+dt.getDate()+" "+MONTHS[dt.getMonth()]+" "+dt.getFullYear();}
-function shortDate(iso){const dt=dObj(iso);return DAYS_S[dt.getDay()]+" "+dt.getDate()+" "+MONTHS[dt.getMonth()];}
 
-/* which trip day is "today" in the viewer's own local time */
+let WX={};          /* loc -> { "YYYY-MM-DD": {...} } from the live forecast */
+let WX_AT=0;        /* when that forecast was fetched */
+
+function wxLoad(){
+  try{
+    const raw=localStorage.getItem("adn-wx");
+    if(!raw) return;
+    const o=JSON.parse(raw);
+    if(o&&o.data&&o.at){ WX=o.data; WX_AT=o.at; }
+  }catch(_){}
+}
+function wxSave(){
+  try{ localStorage.setItem("adn-wx",JSON.stringify({at:WX_AT,data:WX})); }catch(_){}
+}
+
+async function wxFetch(){
+  if(!navigator.onLine) return false;
+  if(Date.now()-WX_AT < WX_TTL && Object.keys(WX).length) return false;
+  const lat=WX_KEYS.map(k=>WX_COORD[k][0]).join(",");
+  const lon=WX_KEYS.map(k=>WX_COORD[k][1]).join(",");
+  const url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,"+
+    "precipitation_sum,wind_speed_10m_max,sunrise,sunset&timezone=auto&forecast_days=16";
+  try{
+    const res=await fetch(url,{cache:"no-store"});
+    if(!res.ok) return false;
+    let blocks=await res.json();
+    if(!Array.isArray(blocks)) blocks=[blocks];
+    const next={};
+    blocks.forEach((b,i)=>{
+      const key=WX_KEYS[i], d=b&&b.daily;
+      if(!key||!d||!d.time) return;
+      const byDate={};
+      d.time.forEach((iso,j)=>{
+        const hi=d.temperature_2m_max[j], lo=d.temperature_2m_min[j];
+        if(hi==null||lo==null) return;
+        byDate[iso]={
+          c:d.weather_code[j], hi:hi, lo:lo,
+          pop:d.precipitation_probability_max?d.precipitation_probability_max[j]:null,
+          mm:d.precipitation_sum?d.precipitation_sum[j]:null,
+          wind:d.wind_speed_10m_max?d.wind_speed_10m_max[j]:null,
+          sr:d.sunrise?d.sunrise[j]:null, ss:d.sunset?d.sunset[j]:null
+        };
+      });
+      next[key]=byDate;
+    });
+    if(!Object.keys(next).length) return false;
+    WX=next; WX_AT=Date.now(); wxSave();
+    return true;
+  }catch(_){ return false; }
+}
+
+/* The forecast for a trip day, or the climate normal if there isn't one. */
+function wxFor(day){
+  const live=WX[day.loc] && WX[day.loc][day.date];
+  if(live) return Object.assign({live:true},live);
+  const n=WX_NORM[day.loc] && WX_NORM[day.loc][day.date.slice(5)];
+  if(!n) return null;
+  return {live:false,c:null,hi:n[0],lo:n[1],pop:n[2],mm:null,wind:null,sr:null,ss:null};
+}
+function wxLabel(w){
+  if(w.c==null) return null;
+  const e=WX_CODE[w.c];
+  return e?e[1]:null;
+}
+function wxFam(w){
+  if(w.c==null){
+    /* No code on a normal — infer a glyph from how often it rains then. */
+    if(w.pop==null) return "cloud";
+    return w.pop>=55?"rain":w.pop>=35?"cloud":w.pop>=20?"part":"sun";
+  }
+  const e=WX_CODE[w.c];
+  return e?e[0]:"cloud";
+}
+const cToF=c=>Math.round(c*9/5+32);
+const rnd=v=>Math.round(v);
+
+/* time from an ISO local string like 2026-09-01T06:52 */
+function wxTime(iso){
+  if(!iso) return null;
+  const m=/T(\d{2}):(\d{2})/.exec(iso);
+  if(!m) return null;
+  let h=+m[1]; const mi=m[2];
+  const ap=h>=12?"pm":"am";
+  h=h%12||12;
+  return h+":"+mi+" "+ap;
+}
+function wxDaylight(w){
+  if(!w.sr||!w.ss) return null;
+  const a=/T(\d{2}):(\d{2})/.exec(w.sr), b=/T(\d{2}):(\d{2})/.exec(w.ss);
+  if(!a||!b) return null;
+  const mins=(+b[1]*60+ +b[2])-(+a[1]*60+ +a[2]);
+  if(mins<=0) return null;
+  return Math.floor(mins/60)+"h "+String(mins%60).padStart(2,"0")+"m";
+}
+
+/* the compact form used in the day list */
+function wxMini(day){
+  const w=wxFor(day);
+  if(!w) return "";
+  return '<span class="wxm">'+wxIcon(wxFam(w))+rnd(w.hi)+"° / "+rnd(w.lo)+"°</span>";
+}
+
+/* the detailed form used on the day itself */
+function wxPanel(day){
+  const w=wxFor(day);
+  if(!w) return "";
+  const label=wxLabel(w);
+  const bits=[];
+  if(w.pop!=null) bits.push(w.live? w.pop+"% chance of rain"
+                                  : w.pop+"% of days are wet");
+  if(w.mm!=null && w.mm>=0.5) bits.push(w.mm.toFixed(1)+" mm expected");
+  if(w.wind!=null) bits.push("wind to "+rnd(w.wind)+" km/h");
+  const sr=wxTime(w.sr), ss=wxTime(w.ss), dl=wxDaylight(w);
+  let sun="";
+  if(sr&&ss) sun='<div class="wxs">Sunrise '+sr+" · sunset "+ss+(dl?" · "+dl+" of daylight":"")+"</div>";
+
+  let h='<div class="wx">';
+  h+='<div class="wxh">'+wxIcon(wxFam(w),"big")+
+     '<span class="wxt">'+rnd(w.hi)+"° <span class=\"wxl\">/ "+rnd(w.lo)+"°</span></span>";
+  h+='<span class="wxc">'+(label?esc(label):(w.live?"":"Typical for the date"))+
+     '<span class="wxf">'+cToF(w.hi)+"°F / "+cToF(w.lo)+"°F</span></span>";
+  h+="</div>";
+  if(bits.length) h+='<div class="wxs">'+esc(bits.join(" · "))+"</div>";
+  h+=sun;
+  h+='<div class="wxsrc">'+(w.live
+      ? "Forecast for "+esc(WX_NAME[day.loc]||"")+", updated "+wxAgo()
+      : "10-year average for "+esc(WX_NAME[day.loc]||"")+" — no forecast reaches this far ahead")+"</div>";
+  h+="</div>";
+  return h;
+}
+
+function wxAgo(){
+  if(!WX_AT) return "just now";
+  const m=Math.round((Date.now()-WX_AT)/60000);
+  if(m<2) return "just now";
+  if(m<60) return m+" min ago";
+  const h=Math.round(m/60);
+  return h===1?"an hour ago":h+" hours ago";
+}
+
+/* one line at the top of the day list */
+function wxListNote(){
+  const anyLive=Object.keys(WX).length>0;
+  return '<div class="wxnote">'+
+    (anyLive ? "Forecast updated "+wxAgo()+". Days beyond the forecast window show the 10-year average."
+             : "Showing 10-year averages — connect to load the forecast.")+
+    "</div>";
+}
+
+/* ============================================================
+   MAPS
+   Any place named below becomes a tappable Google Maps link
+   wherever it appears in a heading or a bullet. The value is the
+   search string, kept specific enough that the right pin comes up.
+   ============================================================ */
+const PLACES={
+  /* Honolulu */
+  "Pearl Harbor":"Pearl Harbor National Memorial, Honolulu, HI",
+  "USS Arizona Memorial":"USS Arizona Memorial, Honolulu, HI",
+  "USS Missouri":"Battleship Missouri Memorial, Honolulu, HI",
+
+  /* Juneau */
+  "Mendenhall Glacier Visitor Center":"Mendenhall Glacier Visitor Center, Juneau, AK",
+  "Nugget Falls Trail":"Nugget Falls Trail, Juneau, AK",
+  "Steep Creek Boardwalk":"Steep Creek Trail, Juneau, AK",
+  "National Shrine of St. Therese":"Shrine of St. Therese, Juneau, AK",
+  "Best Western Country Lane Inn":"Best Western Country Lane Inn, Juneau, AK",
+  "Coastal Helicopters":"Coastal Helicopters, Juneau, AK",
+  "Goldbelt Tram":"Goldbelt Tram, Juneau, AK",
+  "Juneau Sea Walk":"Juneau Seawalk, Juneau, AK",
+  "Tahku Whale Fountain":"Tahku Whale Sculpture, Juneau, AK",
+  "Treadwell Mine Ruins":"Treadwell Mine Historic Trail, Douglas, AK",
+  "Gold Creek Salmon Bake":"Gold Creek Salmon Bake, Juneau, AK",
+
+  /* Anchorage to Seward */
+  "Potter Marsh":"Potter Marsh Bird Sanctuary, Anchorage, AK",
+  "Beluga Point":"Beluga Point, Anchorage, AK",
+  "Chair 5 Restaurant":"Chair 5 Restaurant, Girdwood, AK",
+  "Alyeska Resort":"Alyeska Resort, Girdwood, AK",
+  "Girdwood":"Girdwood, AK",
+  "Williwaw Fish Viewing Platform":"Williwaw Fish Viewing Platform, Portage, AK",
+  "Portage Lake":"Portage Lake, AK",
+
+  /* Seward */
+  "Alaska Creekside Cabins":"Alaska Creekside Cabins, Seward, AK",
+  "Exit Glacier":"Exit Glacier, Seward, AK",
+  "Resurrection Bay":"Resurrection Bay, Seward, AK",
+  "1412 4th Ave, Seward":"1412 4th Ave, Seward, AK 99664",
+  "Harbor 360 Hotel":"Harbor 360 Hotel, Seward, AK",
+  "Le Barn Apetit Creperie":"Le Barn Appetit, Seward, AK",
+  "Safeway":"Safeway, Seward, AK",
+  "Moose Creek":"Moose Creek, Seward Highway, AK",
+  "Tern Lake Day Use Area":"Tern Lake Day Use Area, Moose Pass, AK",
+  "Tern Lake":"Tern Lake, Moose Pass, AK",
+  "Moose Pass":"Moose Pass, AK",
+
+  /* Anchorage */
+  "Point Woronzof":"Point Woronzof Overlook, Anchorage, AK",
+  "F Street Station":"F Street Station, Anchorage, AK",
+  "49th State Brewing":"49th State Brewing, Anchorage, AK",
+  "Comfort Suites Anchorage Int. Airport":"Comfort Suites Anchorage International Airport, AK",
+
+  /* Fairbanks and Chena */
+  "The Chowder House":"The Chowder House, Fairbanks, AK",
+  "Santa Claus House":"Santa Claus House, North Pole, AK",
+  "Alyeska Pipeline Viewing Point":"Trans Alaska Pipeline Viewpoint, Fairbanks, AK",
+  "Chena Hot Springs":"Chena Hot Springs Resort, AK",
+  "Aurora Ice Museum":"Aurora Ice Museum, Chena Hot Springs, AK",
+  "Chena River Recreation Area":"Chena River State Recreation Area, AK",
+  "Pioneer Park":"Pioneer Park, Fairbanks, AK",
+  "Pike's Landing":"Pike's Landing, Fairbanks, AK",
+
+  /* Seattle */
+  "Boeing Future of Flight":"Future of Flight Aviation Center, Mukilteo, WA",
+  "Bellevue Square Mall":"Bellevue Square, Bellevue, WA",
+  "Fogo de Chão":"Fogo de Chao Brazilian Steakhouse, Bellevue, WA",
+  "Bruce Lee memorial site":"Bruce Lee Grave, Lake View Cemetery, Seattle, WA",
+  "Kerry Park":"Kerry Park, Seattle, WA",
+  "Pike Place Market":"Pike Place Market, Seattle, WA",
+  "Gum Wall":"Gum Wall, Seattle, WA",
+  "Microsoft HQ":"Microsoft Visitor Center, Redmond, WA",
+  "Castilla":"Castilla Restaurant, Bellevue, WA",
+  "Space Needle":"Space Needle, Seattle, WA",
+  "Chihuly Garden and Glass Museum":"Chihuly Garden and Glass, Seattle, WA",
+  "Amazon Spheres":"The Spheres, Seattle, WA",
+  "Gene Coulon Park":"Gene Coulon Memorial Beach Park, Renton, WA",
+  "Tsuki Shokudo Izakaya":"Tsuki Shokudo, Seattle, WA",
+  "Exit Five Korean BBQ":"Exit 5 Korean BBQ, Bellevue, WA",
+  "Boeing Museum of Flight":"The Museum of Flight, Seattle, WA",
+  "Troll":"Fremont Troll, Seattle, WA",
+  "Royal Kitchen":"Royal Kitchen, Bellevue, WA",
+
+  /* Vancouver */
+  "Queen Elizabeth Park":"Queen Elizabeth Park, Vancouver, BC",
+  "Canada Place":"Canada Place, Vancouver, BC",
+  "Gastown Steam Clock":"Gastown Steam Clock, Vancouver, BC",
+  "Stanley Park":"Stanley Park, Vancouver, BC",
+  "Granville Island":"Granville Island, Vancouver, BC",
+  "Richmond":"Richmond, BC",
+
+  /* Airports */
+  "Juneau Airport":"Juneau International Airport, AK",
+  "Anchorage Airport":"Ted Stevens Anchorage International Airport, AK",
+  "Budget, Fairbanks":"Budget Car Rental, Fairbanks International Airport, AK"
+};
+
+/* Longest names first, so "Tern Lake Day Use Area" wins over "Tern Lake". */
+const PLACE_KEYS=Object.keys(PLACES).sort((a,b)=>b.length-a.length);
+const PLACE_RE=new RegExp("("+PLACE_KEYS.map(k=>
+  k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","g");
+
+function mapURL(q){
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+}
+
+/* esc() first, then linkify — never the other way round. */
+function linkify(text){
+  const safe=esc(text);
+  return safe.replace(PLACE_RE,m=>
+    '<a class="pl" target="_blank" rel="noopener noreferrer" href="'+
+    mapURL(PLACES[m])+'">'+m+"</a>");
+}
+
+/* ============================================================
+   FLIGHTS
+   A live countdown to each departure, plus the gate.
+
+   Gates are NOT fetched. Every flight-status API that carries gate
+   data needs a server-side key, and this is a static public page —
+   a key here would be readable by anyone. So instead: one tap opens
+   Alaska's own status page for that exact flight and date, and you
+   can save the gate here once you see it. Saved gates live in this
+   browser only.
+   ============================================================ */
+
+const FLIGHTS={
+  AS852:{depLocal:"2026-08-28T20:45",offset:"+10:00",from:"SYD",to:"HNL",intl:true,date:"2026-08-28"},
+  AS900:{depLocal:"2026-08-28T23:30",offset:"-10:00",from:"HNL",to:"SEA",intl:false,date:"2026-08-28"},
+  AS208:{depLocal:"2026-08-29T09:57",offset:"-07:00",from:"SEA",to:"JNU",intl:false,date:"2026-08-29"},
+  AS73 :{depLocal:"2026-08-31T07:35",offset:"-08:00",from:"JNU",to:"ANC",intl:false,date:"2026-08-31"},
+  AS226:{depLocal:"2026-09-03T10:02",offset:"-08:00",from:"ANC",to:"FAI",intl:false,date:"2026-09-03"},
+  AS242:{depLocal:"2026-09-06T16:01",offset:"-08:00",from:"FAI",to:"SEA",intl:false,date:"2026-09-06"},
+  AS821:{depLocal:"2026-09-12T07:20",offset:"-07:00",from:"SEA",to:"HNL",intl:false,date:"2026-09-12"},
+  AS851:{depLocal:"2026-09-12T12:00",offset:"-10:00",from:"HNL",to:"SYD",intl:true,date:"2026-09-12"}
+};
+/* AS852 leaves Sydney, so its clock is Sydney time even though it lands in Honolulu. */
+
+/* Typical Alaska Airlines timings — not a live feed, and not a promise. */
+const BOARD_BEFORE=40;                     /* boarding usually starts */
+const DOORS_DOMESTIC=15, DOORS_INTL=30;    /* doors close */
+
+function flEpoch(f){ return Date.parse(f.depLocal+f.offset); }
+function flDoors(f){ return f.intl?DOORS_INTL:DOORS_DOMESTIC; }
+
+/* Wall-clock at the departure airport, offset by n minutes. */
+function flClock(f,minusMin){
+  const m=/T(\d{2}):(\d{2})/.exec(f.depLocal);
+  let t=(+m[1])*60+(+m[2])-(minusMin||0);
+  t=((t%1440)+1440)%1440;
+  let h=Math.floor(t/60); const mi=String(t%60).padStart(2,"0");
+  const ap=h>=12?"pm":"am"; h=h%12||12;
+  return h+":"+mi+" "+ap;
+}
+function flSpan(ms){
+  const s=Math.max(0,Math.round(ms/1000));
+  const d=Math.floor(s/86400), h=Math.floor(s%86400/3600),
+        m=Math.floor(s%3600/60), sec=s%60;
+  if(d>0) return d+"d "+h+"h";
+  if(h>0) return h+"h "+String(m).padStart(2,"0")+"m";
+  if(m>0) return m+"m "+String(sec).padStart(2,"0")+"s";
+  return sec+"s";
+}
+
+/* ---------- live gate lookup ---------- */
+/* Alaska publishes the gate on its own status page and needs no API key.
+   Browsers can't read another origin directly, so it goes through Josh's
+   CORS proxy. Change this one line if the proxy ever moves; everything
+   below degrades to the manual gate if the lookup fails for any reason. */
+const GATE_PROXY="https://cors-proxy.joshchans.com/";
+const GATE_TTL=10*60*1000;
+const GATE_WINDOW_BEFORE=24*3600*1000;   /* only look this close to departure */
+const GATE_WINDOW_AFTER=6*3600*1000;
+
+let LIVE={};      /* flight no -> {gate, at, status} */
+try{ LIVE=JSON.parse(sessionStorage.getItem("adn-live")||"{}"); }catch(_){ LIVE={}; }
+function liveSave(){ try{ sessionStorage.setItem("adn-live",JSON.stringify(LIVE)); }catch(_){} }
+
+function gateWorthChecking(no){
+  const f=FLIGHTS[no]; if(!f) return false;
+  const d=flEpoch(f)-Date.now();
+  return d < GATE_WINDOW_BEFORE && d > -GATE_WINDOW_AFTER;
+}
+
+/* Pull the gate out of the status page. Tolerant on purpose: the markup
+   is not ours and will change. Anything unrecognised returns null. */
+function parseGate(html,from){
+  if(!html) return null;
+  try{
+    /* 1. a JSON leg that names our origin airport and carries a gate */
+    const re=/\{[^{}]{0,600}?"([A-Za-z]*[Gg]ate)"\s*:\s*"([A-Za-z]?\d{1,3}[A-Za-z]?)"[^{}]{0,600}?\}/g;
+    let m;
+    while((m=re.exec(html))){
+      const chunk=html.slice(Math.max(0,m.index-400),m.index+m[0].length+400);
+      if(chunk.indexOf('"'+from+'"')>-1) return m[2];
+    }
+    /* 2. an explicit departure-gate field anywhere */
+    const dep=/"departure[A-Za-z]*[Gg]ate"\s*:\s*"([A-Za-z]?\d{1,3}[A-Za-z]?)"/.exec(html);
+    if(dep) return dep[1];
+    /* 3. visible text near the origin code */
+    const i=html.indexOf(from);
+    if(i>-1){
+      const near=html.slice(i,i+1500);
+      const t=/[Gg]ate\s*<[^>]*>\s*([A-Za-z]?\d{1,3}[A-Za-z]?)\s*</.exec(near)
+           || /[Gg]ate[:\s]+([A-Za-z]?\d{1,3}[A-Za-z]?)\b/.exec(near);
+      if(t) return t[1];
+    }
+  }catch(_){}
+  return null;
+}
+
+async function gateFetch(no,force){
+  const f=FLIGHTS[no];
+  if(!f||!navigator.onLine) return false;
+  if(!force&&!gateWorthChecking(no)) return false;
+  const prev=LIVE[no];
+  if(!force&&prev&&Date.now()-prev.at<GATE_TTL) return false;
+  try{
+    const r=await fetch(GATE_PROXY+statusURL(no,f),
+      {headers:{"X-Requested-With":"XMLHttpRequest"},cache:"no-store"});
+    if(!r.ok) throw 0;
+    const gate=parseGate(await r.text(),f.from);
+    LIVE[no]={gate:gate||null,at:Date.now()};
+    liveSave();
+    return true;
+  }catch(_){
+    LIVE[no]=Object.assign({},prev,{at:Date.now(),failed:true});
+    liveSave();
+    return false;
+  }
+}
+/* Check every flight that is close enough to matter. */
+function gateSweep(force){
+  const jobs=Object.keys(FLIGHTS).filter(n=>force||gateWorthChecking(n)).map(n=>gateFetch(n,force));
+  if(!jobs.length) return;
+  Promise.all(jobs).then(r=>{ if(r.some(Boolean)) render(); });
+}
+
+/* ---------- saved gates (this browser only) ---------- */
+function gateGet(no){
+  try{ return JSON.parse(localStorage.getItem("adn-gates")||"{}")[no]||null; }catch(_){ return null; }
+}
+function gateSet(no,val){
+  try{
+    const o=JSON.parse(localStorage.getItem("adn-gates")||"{}");
+    if(val) o[no]=val; else delete o[no];
+    localStorage.setItem("adn-gates",JSON.stringify(o));
+  }catch(_){}
+}
+function statusURL(no,f){
+  return "https://www.alaskaair.com/status/"+no.replace(/^AS/,"")+"/"+f.date;
+}
+
+/* ---------- the block shown under a flight ---------- */
+function flightPanel(no){
+  const f=FLIGHTS[no];
+  if(!f) return "";
+  const dep=flEpoch(f), now=Date.now(), left=dep-now;
+  const doors=flDoors(f);
+  const mine=gateGet(no);
+  const live=LIVE[no]&&LIVE[no].gate;
+  const gate=mine||live;
+
+  let h='<div class="fl" data-fl="'+no+'">';
+
+  /* gate */
+  h+='<div class="flg">';
+  if(gate){
+    h+='<span class="flgate">Gate '+esc(gate)+"</span>";
+    if(!mine&&live) h+='<span class="flsrc">from alaskaair.com</span>';
+    h+='<button class="flx" data-gate="'+no+'">'+(mine?"change":"override")+"</button>";
+  }else{
+    h+='<span class="flgate none">Gate not posted</span>'+
+       '<button class="flx" data-gate="'+no+'">add it</button>';
+    if(gateWorthChecking(no)) h+='<button class="flx" data-recheck="'+no+'">check now</button>';
+  }
+  h+='<a class="flx lnk" target="_blank" rel="noopener noreferrer" href="'+
+     statusURL(no,f)+'">live status</a>';
+  h+="</div>";
+
+  /* countdown */
+  h+='<div class="flc" data-cd="'+no+'">'+flightLine(no)+"</div>";
+
+  h+='<div class="flm">Boards about '+flClock(f,BOARD_BEFORE)+
+     ", doors close "+flClock(f,doors)+" "+f.from+" time"+
+     (gate?"":" · gates are usually posted 1–2 hours before")+"</div>";
+  h+="</div>";
+  return h;
+}
+
+/* The one line that ticks. Kept separate so it can be refreshed alone. */
+function flightLine(no){
+  const f=FLIGHTS[no];
+  if(!f) return "";
+  const dep=flEpoch(f), now=Date.now(), left=dep-now;
+  const doors=flDoors(f), board=BOARD_BEFORE;
+  const doorsAt=dep-doors*60000, boardAt=dep-board*60000;
+
+  if(left<=0){
+    const since=now-dep;
+    if(since<6*3600000) return '<b class="gone">Departed</b> '+flSpan(since)+" ago";
+    return "";
+  }
+  if(left>48*3600000){
+    const days=Math.round(left/86400000);
+    return '<span class="far">Departs in '+days+" day"+(days===1?"":"s")+"</span>";
+  }
+  if(now>=doorsAt) return '<b class="urgent">Doors closing</b> — '+flSpan(dep-now)+" to departure";
+  if(now>=boardAt) return '<b class="urgent">Boarding now</b> — '+flSpan(doorsAt-now)+" until doors close";
+  return '<b>'+flSpan(left)+"</b> to departure · be at the gate within "+flSpan(doorsAt-now);
+}
+
+/* Tick only the countdown lines, so typing/scrolling is never interrupted. */
+function flightTick(){
+  document.querySelectorAll("[data-cd]").forEach(el=>{
+    const html=flightLine(el.dataset.cd);
+    if(el.innerHTML!==html) el.innerHTML=html;
+  });
+}
+
+/* Ask for the gate. Plain prompt: it is two characters, once a trip. */
+function gateAsk(no){
+  const cur=gateGet(no)||"";
+  const v=window.prompt("Gate for "+no+" (leave empty to clear)",cur);
+  if(v===null) return;
+  gateSet(no,v.trim().toUpperCase().slice(0,6));
+  render();
+}
+
+
+/* TRIP data is injected above this point. */
+
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const DAY_S=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function dObj(iso){const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d);}
+function localISO(dt){return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");}
+function longDate(iso){const d=dObj(iso);return DAYS[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()];}
+function midDate(iso){const d=dObj(iso);return DAY_S[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()];}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
 function todayIndex(){
   const iso=localISO(new Date());
   return TRIP.findIndex(d=>d.date===iso);
 }
+/* Days between today and a trip date, in whole local days. */
+function daysFromToday(iso){
+  const now=new Date();
+  const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((dObj(iso)-a)/86400000);
+}
+/* Which day to show when today isn't a trip day: first day before the trip,
+   last day after it. */
+function defaultIndex(){
+  const t=todayIndex();
+  if(t>-1) return t;
+  return daysFromToday(TRIP[0].date)>0 ? 0 : TRIP.length-1;
+}
 
-const state={sel:0, ti:-1};
+const state={sel:0,ti:-1};
 
 /* ============================================================
-   RENDER — day rail
+   The day itself
    ============================================================ */
-const rail=document.getElementById("rail");
-function buildRail(){
-  rail.innerHTML="";
-  TRIP.forEach((d,i)=>{
-    const dt=dObj(d.date);
-    const b=document.createElement("button");
-    b.className="chip"+(i===state.ti?" is-today":"")+((state.ti>-1&&i<state.ti)?" past":"");
-    b.setAttribute("role","tab");
-    b.setAttribute("aria-controls","day");
-    b.setAttribute("aria-selected", i===state.sel?"true":"false");
-    b.tabIndex = i===state.sel?0:-1;
-    b.setAttribute("aria-label","Day "+d.n+", "+fullDate(d.date)+", "+d.leg+(i===state.ti?", today":""));
-    b.innerHTML='<span class="dn">'+DAYS_S[dt.getDay()].toUpperCase()+'</span>'+
-                '<span class="dd">'+dt.getDate()+'</span>'+
-                '<span class="dm">'+MONTHS[dt.getMonth()].toUpperCase()+'</span>'+
-                '<span class="dl">'+esc(d.leg)+'</span>';
-    b.addEventListener("click",()=>select(i));
-    rail.appendChild(b);
-  });
-}
-function syncRail(){
-  [...rail.children].forEach((c,i)=>{
-    c.setAttribute("aria-selected", i===state.sel?"true":"false");
-    c.tabIndex = i===state.sel?0:-1;
-  });
-  const el=rail.children[state.sel];
-  if(el){
-    const target=el.offsetLeft - (rail.clientWidth/2) + (el.offsetWidth/2);
-    rail.scrollTo({left:Math.max(0,target), behavior:"smooth"});
-  }
-}
-
-/* ============================================================
-   RENDER — hero
-   ============================================================ */
-function pad(n){return String(n).padStart(2,"0");}
-function heroHTML(){
-  const now=Date.now();
-  if(now < DEPART_UTC){
-    return '<p class="eyebrow">Wheels up in</p>'+
-      '<div class="cd" id="cd">'+
-        '<div class="cd-u"><b id="cd-d">--</b><span>days</span></div>'+
-        '<div class="cd-u"><b id="cd-h">--</b><span>hrs</span></div>'+
-        '<div class="cd-u"><b id="cd-m">--</b><span>min</span></div>'+
-        '<div class="cd-u"><b id="cd-s">--</b><span>sec</span></div>'+
-      '</div>'+
-      '<h1>Sydney to Honolulu, Friday 28 August</h1>'+
-      '<p class="sub">Sixteen days: Pearl Harbor, Juneau, the Kenai Fjords, the aurora at Chena, then Seattle.</p>'+
-      '<div class="route"><span>SYD</span><i>→</i><span>HNL</span><i>→</i><span>JNU</span><i>→</i><span>ANC</span><i>→</i><span>FAI</span><i>→</i><span>SEA</span><i>→</i><span>SYD</span></div>';
-  }
-  if(state.ti>-1){
-    const d=TRIP[state.ti];
-    const pct=Math.round(((state.ti+1)/TRIP.length)*100);
-    const daysHome=Math.max(0,Math.ceil((HOME_UTC-now)/86400000));
-    return '<p class="eyebrow">Today · '+esc(d.leg)+'</p>'+
-      '<h1 style="margin-top:0">'+esc(d.title)+'</h1>'+
-      '<p class="sub"><b style="color:var(--ink-2);font-weight:600">'+shortDate(d.date)+'</b> · '+esc(d.sub||"")+'</p>'+
-      '<div class="prog"><div class="prog-bar"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="prog-lab"><span>Day '+d.n+' of 16</span><span>'+(daysHome>0?daysHome+' day'+(daysHome===1?'':'s')+' to Sydney':'Almost home')+'</span></div></div>';
-  }
-  if(now > HOME_UTC){
-    return '<p class="eyebrow">Trip complete</p>'+
-      '<h1 style="margin-top:0">Sixteen days, done.</h1>'+
-      '<p class="sub">Every day is still here — pick any of them below.</p>';
-  }
-  return '<p class="eyebrow">In transit</p>'+
-    '<h1 style="margin-top:0">Between days</h1>'+
-    '<p class="sub">Today\'s date isn\'t one of the trip days. Pick a day below.</p>';
-}
-/* compact hero shown while browsing a day that isn't today */
-function peekHTML(){
-  const d=TRIP[state.sel];
-  let rel="";
-  if(state.ti>-1){
-    const diff=state.sel-state.ti;
-    rel = diff===1?"tomorrow":diff===-1?"yesterday":
-          diff>0?("in "+diff+" days"):(Math.abs(diff)+" days ago");
-    rel=" · "+rel;
-  }else if(Date.now()<DEPART_UTC){
-    const days=Math.ceil((dObj(d.date)-new Date(new Date().toDateString()))/86400000);
-    rel = days>0?(" · in "+days+" day"+(days===1?"":"s")):"";
-  }
-  return '<span class="peek-t"><b>Day '+d.n+' of 16'+esc(rel)+'</b>'+
-         '<span>'+fullDate(d.date)+'</span></span>'+
-         '<button class="back-today" id="btn-back">'+(state.ti>-1?'Back to today':(Date.now()<DEPART_UTC?'Countdown':'Day 1'))+'</button>';
-}
-
-function tickCountdown(){
-  const el=document.getElementById("cd-d");
-  if(!el) return;
-  let ms=DEPART_UTC-Date.now();
-  if(ms<=0){render();return;}
-  const d=Math.floor(ms/86400000); ms-=d*86400000;
-  const h=Math.floor(ms/3600000);  ms-=h*3600000;
-  const m=Math.floor(ms/60000);    ms-=m*60000;
-  const s=Math.floor(ms/1000);
-  el.textContent=d;
-  document.getElementById("cd-h").textContent=pad(h);
-  document.getElementById("cd-m").textContent=pad(m);
-  document.getElementById("cd-s").textContent=pad(s);
-}
-
-/* ============================================================
-   RENDER — day body
-   ============================================================ */
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-
 function dayHTML(i){
   const d=TRIP[i];
   const isToday=i===state.ti;
-  let h="";
+  let h="<h1>"+esc(d.title)+"</h1>";
+
+  h+='<div class="meta"><span class="l1">';
+  if(isToday) h+='<span class="dot n"></span><span>Today</span><span class="sep">·</span>';
+  h+="<span>Day "+d.n+" of "+TRIP.length+"</span></span>";
+  h+='<span class="l2">'+longDate(d.date)+' <span class="sep">·</span> '+esc(d.leg)+"</span></div>";
+
   if(!isToday){
-    h+='<div class="dayhead"><div class="grow">';
-    h+='<div class="kicker"><span class="tag">Day '+d.n+'</span>';
-    h+='<span class="tag leg">'+esc(d.leg)+'</span></div>';
-    h+='<h2>'+esc(d.title)+'</h2>';
-    h+='<p class="date">'+esc(d.sub||fullDate(d.date))+'</p>';
-    h+='</div></div>';
+    const n=daysFromToday(d.date);
+    let msg=null;
+    if(state.ti===-1 && i===defaultIndex()){
+      if(n>0) msg = n===1 ? "The trip starts tomorrow." : "The trip starts in "+n+" days.";
+      else if(n<0) msg = "The trip is over. Every day is still here.";
+    }
+    if(msg) h+='<p class="note">'+msg+"</p>";
   }
-  h+='<div class="tl">';
+  if(d.sub) h+='<p class="lede">'+esc(d.sub)+"</p>";
+  h+=wxPanel(d);
+
+  h+='<div class="blocks">';
   d.blocks.forEach(b=>{
-    const cls=b.kind==="flight"?"blk flight has-badge":b.kind==="book"?"blk book has-badge":"blk";
-    h+='<article class="'+cls+'">';
-    h+='<div class="blk-top">';
-    if(b.t) h+='<span class="time">'+esc(b.t)+'</span>';
-    h+='<h3>'+esc(b.h)+'</h3>';
-    if(b.kind==="flight") h+='<span class="badge f">Flight</span>';
-    if(b.kind==="book")   h+='<span class="badge b">Booked</span>';
-    h+='</div>';
-    if(b.items&&b.items.length){
-      h+='<ul>'+b.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
-    }
-    h+='</article>';
+    h+='<section class="block"><div class="bhead">';
+    if(b.t) h+='<span class="btime">'+esc(b.t)+"</span>";
+    if(b.kind==="flight") h+='<span class="btag f"><span class="dot f"></span>Flight</span>';
+    if(b.kind==="book")   h+='<span class="btag b"><span class="dot b"></span>Booked</span>';
+    h+="<h2>"+linkify(b.h)+"</h2></div>";
+    if(b.items&&b.items.length) h+="<ul>"+b.items.map(x=>"<li>"+linkify(x)+"</li>").join("")+"</ul>";
+    if(b.fno) h+=flightPanel(b.fno);
+    h+="</section>";
   });
-  h+='</div>';
+  h+="</div>";
 
-  const prev=TRIP[i-1], next=TRIP[i+1];
-  h+='<div class="daynav">';
-  h+= prev ? '<button data-go="'+(i-1)+'"><span class="dir">← Day '+prev.n+'</span><span class="lbl">'+esc(prev.title)+'</span></button>'
-           : '<button disabled><span class="dir">Start</span><span class="lbl">of the trip</span></button>';
-  h+= next ? '<button class="next" data-go="'+(i+1)+'"><span class="dir">Day '+next.n+' →</span><span class="lbl">'+esc(next.title)+'</span></button>'
-           : '<button class="next" disabled><span class="dir">End</span><span class="lbl">of the trip</span></button>';
-  h+='</div>';
+  const p=TRIP[i-1],n=TRIP[i+1];
+  h+='<div class="pn">';
+  h+= p ? '<button data-go="'+(i-1)+'"><span class="k">← Day '+p.n+'</span><span class="v">'+esc(p.title)+"</span></button>"
+        : '<button disabled><span class="k">Start</span><span class="v">of the trip</span></button>';
+  h+= n ? '<button class="n" data-go="'+(i+1)+'"><span class="k">Day '+n.n+' →</span><span class="v">'+esc(n.title)+"</span></button>"
+        : '<button class="n" disabled><span class="k">End</span><span class="v">of the trip</span></button>';
+  h+="</div>";
   return h;
 }
 
 /* ============================================================
-   RENDER — overview
+   The day list
    ============================================================ */
-function overviewHTML(){
-  let h="", curLeg=null;
+function listHTML(){
+  let h=wxListNote(),leg=null;
   TRIP.forEach((d,i)=>{
-    if(d.leg!==curLeg){
-      if(curLeg!==null) h+='</div>';
-      h+='<div class="leggroup"><div class="leglab">'+esc(d.leg)+'</div>';
-      curLeg=d.leg;
-    }
-    const nf=d.blocks.filter(b=>b.kind==="flight").length;
-    const nb=d.blocks.filter(b=>b.kind==="book").length;
-    h+='<button class="orow'+(i===state.sel?' sel':'')+(i===state.ti?' today-row':'')+'" data-go="'+i+'">'+
-       '<span class="num">'+(i===state.ti?'NOW':'D'+d.n)+'</span>'+
-       '<span class="txt"><b>'+esc(d.title)+'</b><span>'+shortDate(d.date)+'</span></span>'+
-       '<span class="marks">'+
-         (nf?'<span class="mk f" title="Flight"></span>':'')+
-         (nb?'<span class="mk b" title="Booking"></span>':'')+
-       '</span></button>';
+    if(d.leg!==leg){ h+='<div class="leg">'+esc(d.leg)+"</div>"; leg=d.leg; }
+    const f=d.blocks.some(b=>b.kind==="flight");
+    const b=d.blocks.some(b=>b.kind==="book");
+    h+='<button class="row'+(i===state.sel?" sel":"")+'" data-go="'+i+'">'+
+       '<span class="rn">'+(i===state.ti?'<span class="dot n"></span>':d.n)+"</span>"+
+       '<span class="rt"><b>'+esc(d.title)+"</b><span>"+midDate(d.date)+wxMini(d)+"</span></span>"+
+       '<span class="rd">'+(f?'<span class="dot f"></span>':"")+(b?'<span class="dot b"></span>':"")+"</span>"+
+       "</button>";
   });
-  h+='</div>';
-  h+='<div class="ins-note">A <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--salmon);vertical-align:1px"></span> marks a day with a flight. '+
-     'A <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);vertical-align:1px"></span> marks a day with something already booked.</div>';
+  h+='<div class="legend">'+
+     '<span><span class="dot f"></span>Flight</span>'+
+     '<span><span class="dot b"></span>Booked</span>'+
+     '<span><span class="dot n"></span>Today</span></div>';
   return h;
 }
 
 /* ============================================================
-   CORE
+   Render
    ============================================================ */
 function render(){
-  const hero=document.getElementById("hero");
-  const anchor = state.ti>-1 ? state.ti : 0;
-  const onAnchor = state.sel===anchor;
-  if(onAnchor){ hero.className="hero"; hero.innerHTML=heroHTML(); }
-  else{ hero.className="hero peek"; hero.innerHTML=peekHTML(); }
   document.getElementById("day").innerHTML=dayHTML(state.sel);
-  tickCountdown();
-  syncRail();
-  document.getElementById("btn-today-top").classList.toggle("on", onAnchor);
-  const tb=document.getElementById("btn-today");
-  tb.textContent = state.ti>-1 ? "Today" : (Date.now()<DEPART_UTC ? "Countdown" : "Day 1");
-  tb.classList.toggle("prime", !onAnchor);
-  document.getElementById("btn-prev").disabled = state.sel===0;
-  document.getElementById("btn-next").disabled = state.sel===TRIP.length-1;
+  const d=TRIP[state.sel];
+  document.getElementById("pick-label").textContent=midDate(d.date)+" · Day "+d.n;
+  document.getElementById("prev").disabled=state.sel===0;
+  document.getElementById("next").disabled=state.sel===TRIP.length-1;
+  document.getElementById("jump").classList.toggle("hidden", state.ti===-1 || state.sel===state.ti);
+  document.title=d.title+" · Alaska";
 }
 function select(i,scroll){
   i=Math.max(0,Math.min(TRIP.length-1,i));
-  const same=(i===state.sel);
+  const same=i===state.sel;
   state.sel=i;
-  if(!same||scroll==="force") render();
-  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
-  if(document.activeElement && document.activeElement.closest && document.activeElement.closest("#rail")){
-    const el=rail.children[state.sel]; if(el) el.focus();
-  }
+  if(!same) render();
+  if(scroll) window.scrollTo({top:0,behavior:same?"smooth":"auto"});
 }
 
 document.getElementById("day").addEventListener("click",e=>{
+  if(e.target.closest("a")) return;
+  const g=e.target.closest("[data-gate]");
+  if(g){ gateAsk(g.dataset.gate); return; }
+  const rc=e.target.closest("[data-recheck]");
+  if(rc){ rc.textContent="checking…"; gateFetch(rc.dataset.recheck,true).then(render); return; }
   const b=e.target.closest("[data-go]");
   if(b) select(Number(b.dataset.go),true);
 });
-
-function goAnchor(){
+document.getElementById("prev").addEventListener("click",()=>select(state.sel-1,true));
+document.getElementById("next").addEventListener("click",()=>select(state.sel+1,true));
+document.getElementById("jump").addEventListener("click",()=>{
   const t=todayIndex();
-  select(t>-1?t:0,"force");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-document.getElementById("btn-today-top").addEventListener("click",goAnchor);
-document.getElementById("btn-today").addEventListener("click",goAnchor);
-document.getElementById("btn-prev").addEventListener("click",()=>select(state.sel-1,true));
-document.getElementById("btn-next").addEventListener("click",()=>select(state.sel+1,true));
-document.getElementById("hero").addEventListener("click",e=>{
-  if(e.target.closest("#btn-back")) goAnchor();
+  select(t>-1?t:defaultIndex(),true);
 });
-
-/* keyboard */
-document.addEventListener("keydown",e=>{
-  if(document.querySelector(".sheet.open")){
-    if(e.key==="Escape") closeSheets();
-    return;
-  }
-  if(e.key==="ArrowRight"){ e.preventDefault(); select(state.sel+1); }
-  if(e.key==="ArrowLeft"){  e.preventDefault(); select(state.sel-1); }
-  if(e.key==="Home"){ e.preventDefault(); select(0); }
-  if(e.key==="End"){  e.preventDefault(); select(TRIP.length-1); }
-});
-
-/* swipe */
-let sx=0,sy=0,swiping=false;
-document.addEventListener("touchstart",e=>{
-  if(e.target.closest(".rail,.sheet,.dock,.top")) return;
-  sx=e.touches[0].clientX; sy=e.touches[0].clientY; swiping=true;
-},{passive:true});
-document.addEventListener("touchend",e=>{
-  if(!swiping) return; swiping=false;
-  const dx=e.changedTouches[0].clientX-sx;
-  const dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.8){
-    select(state.sel + (dx<0?1:-1), true);
-  }
-},{passive:true});
 
 /* ============================================================
-   SHEETS
+   Day list sheet
    ============================================================ */
-const scrim=document.getElementById("scrim");
+const scrim=document.getElementById("scrim"),list=document.getElementById("list");
 let lastFocus=null;
-function openSheet(id){
+function openList(){
+  document.getElementById("list-body").innerHTML=listHTML();
   lastFocus=document.activeElement;
-  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
-  document.getElementById(id).classList.add("open");
-  scrim.classList.add("open");
+  list.classList.add("open"); scrim.classList.add("open");
   document.body.style.overflow="hidden";
-  const c=document.querySelector("#"+id+" [data-close]");
-  if(c) setTimeout(()=>c.focus(),60);
+  requestAnimationFrame(()=>{
+    const r=document.querySelector("#list-body .row.sel");
+    if(r) r.scrollIntoView({block:"center"});
+    const c=list.querySelector("[data-close]"); if(c) c.focus();
+  });
 }
-function closeSheets(){
-  const wasOpen=document.querySelector(".sheet.open");
-  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
-  scrim.classList.remove("open");
+function closeList(){
+  if(!list.classList.contains("open")) return;
+  list.classList.remove("open"); scrim.classList.remove("open");
   document.body.style.overflow="";
-  if(wasOpen && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  if(lastFocus&&document.contains(lastFocus)) lastFocus.focus();
   lastFocus=null;
 }
-scrim.addEventListener("click",closeSheets);
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeSheets));
-
-document.getElementById("btn-overview").addEventListener("click",()=>{
-  document.getElementById("overview-body").innerHTML=overviewHTML();
-  openSheet("sheet-overview");
-  requestAnimationFrame(()=>{
-    const row=document.querySelector("#overview-body .orow.today-row")||document.querySelector("#overview-body .orow.sel");
-    if(row) row.scrollIntoView({block:"center"});
-  });
-});
-document.getElementById("overview-body").addEventListener("click",e=>{
+document.getElementById("pick").addEventListener("click",openList);
+scrim.addEventListener("click",closeList);
+list.querySelector("[data-close]").addEventListener("click",closeList);
+document.getElementById("list-body").addEventListener("click",e=>{
   const b=e.target.closest("[data-go]");
-  if(b){ select(Number(b.dataset.go),true); closeSheets(); }
+  if(b){ select(Number(b.dataset.go),true); closeList(); }
 });
 
 /* ============================================================
-   THEME
+   Keyboard and swipe
    ============================================================ */
-function currentTheme(){
-  const set=document.documentElement.getAttribute("data-theme");
-  if(set) return set;
-  return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-}
-const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>';
-const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
-function syncThemeBtn(){
-  const b=document.getElementById("btn-theme");
-  const dark=currentTheme()==="dark";
-  b.innerHTML = dark?SUN:MOON;
-  b.setAttribute("aria-pressed", dark?"true":"false");
-  b.setAttribute("aria-label", dark?"Switch to light theme":"Switch to dark theme");
-}
-document.getElementById("btn-theme").addEventListener("click",()=>{
-  const next=currentTheme()==="dark"?"light":"dark";
-  document.documentElement.setAttribute("data-theme",next);
-  try{localStorage.setItem("adn-theme",next);}catch(_){}
-  syncThemeBtn();
+document.addEventListener("keydown",e=>{
+  if(list.classList.contains("open")){ if(e.key==="Escape") closeList(); return; }
+  if(e.key==="ArrowRight"){ e.preventDefault(); select(state.sel+1,true); }
+  if(e.key==="ArrowLeft"){  e.preventDefault(); select(state.sel-1,true); }
 });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncThemeBtn);
-try{
-  const saved=localStorage.getItem("adn-theme");
-  if(saved) document.documentElement.setAttribute("data-theme",saved);
-}catch(_){}
+let sx=0,sy=0,sw=false;
+document.addEventListener("touchstart",e=>{
+  if(e.target.closest(".list,.bar,a")) return;
+  sx=e.touches[0].clientX; sy=e.touches[0].clientY; sw=true;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+  if(!sw) return; sw=false;
+  const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.8) select(state.sel+(dx<0?1:-1),true);
+},{passive:true});
 
 /* ============================================================
-   INSTALL — manifest injection + platform instructions
+   Add to home screen
    ============================================================ */
-
-let deferredPrompt=null;
-window.addEventListener("beforeinstallprompt",e=>{
-  e.preventDefault();
-  deferredPrompt=e;
-  const g=document.getElementById("instrip-go"); if(g) g.textContent="Install";
-});
-
-function isStandalone(){
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; });
+function standalone(){
   return matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true;
 }
 function platform(){
   const ua=navigator.userAgent;
-  const iOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
-  if(iOS) return "ios";
+  if(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)) return "ios";
   if(/Android/.test(ua)) return "android";
   return "desktop";
 }
-
-const INSTALL_STEPS={
-  ios:[
-    ['Open this page in <b>Safari</b>','Add to Home Screen only exists in Safari. If you are in Chrome or another browser, tap the <b>⋯</b> menu and choose “Open in Safari”.'],
-    ['Tap the <b>Share</b> button','The square with an arrow pointing up, at the bottom of the screen (or top-right on iPad).'],
-    ['Scroll down and tap <b>Add to Home Screen</b>','Then tap <b>Add</b> in the top right.'],
-    ['Done','It opens full-screen from your home screen, no browser bars.']
-  ],
-  android:[
-    ['Tap the <b>⋮</b> menu','Top right of Chrome.'],
-    ['Tap <b>Add to Home screen</b>','Or <b>Install app</b> if it appears.'],
-    ['Tap <b>Install</b>','It gets its own icon in your app drawer.'],
-    ['Done','Opens full-screen straight from your home screen.']
-  ],
-  desktop:[
-    ['Look for the install icon','A small ⊕ or screen-with-arrow icon at the right of Chrome or Edge’s address bar.'],
-    ['Or use the browser menu','<b>⋮ → Cast, save and share → Install page as app</b>, or <b>⋮ → Apps → Install this site as an app</b>.'],
-    ['On your phone instead','Open this same link on your phone and come back here — the steps change to match.']
-  ]
+const STEPS={
+  ios:["Open this page in Safari.","Tap the Share button — the square with an arrow, at the bottom of the screen.","Scroll down, tap Add to Home Screen, then Add."],
+  android:["Tap the ⋮ menu at the top right of Chrome.","Tap Add to home screen, or Install app.","Tap Install."],
+  desktop:["Look for the install icon at the right of the address bar in Chrome or Edge.","Or open this same link on your phone — the steps change to match."]
 };
-
-function installHTML(){
-  if(isStandalone()){
-    return '<div class="ins-note" style="margin-top:0"><b style="color:var(--ink)">Already installed.</b><br>'+
-           'You are running this from your home screen right now. Nothing more to do.</div>';
+async function howToInstall(){
+  if(deferred){
+    deferred.prompt();
+    const {outcome}=await deferred.userChoice;
+    deferred=null;
+    if(outcome==="accepted"){ hideCallout(); return; }
   }
-  const p=platform();
-  const seg='<div class="seg" role="tablist">'+
-    ['ios','android','desktop'].map(k=>'<button role="tab" data-plat="'+k+'" class="'+(k===p?'on':'')+'">'+
-      (k==="ios"?"iPhone":k==="android"?"Android":"Computer")+'</button>').join("")+
-    '</div>';
-  return seg+'<div id="ins-steps">'+stepsHTML(p)+'</div>';
+  const c=document.getElementById("callout");
+  c.classList.add("steps");
+  c.innerHTML='<span class="cx"><b>Add it to your home screen</b>'+
+    '<ol>'+STEPS[platform()].map(s=>"<li>"+s+"</li>").join("")+'</ol>'+
+    'Then it opens full screen and works with no signal.</span>'+
+    '<button class="close" id="callout-x" aria-label="Dismiss">&times;</button>';
+  document.getElementById("callout-x").addEventListener("click",hideCallout);
 }
-function stepsHTML(p){
-  let h="";
-  INSTALL_STEPS[p].forEach((s,i)=>{
-    h+='<div class="ins-step"><span class="ins-n">'+(i+1)+'</span><span class="ins-t"><b>'+s[0]+'</b><br>'+s[1]+'</span></div>';
-  });
-  h+='<div class="ins-note">It opens full-screen from the icon, with no browser bars — and once it has loaded '+
-     'once it works with no signal at all. Open it on wifi before you fly and it will be there in Seward.</div>';
-  return h;
+function hideCallout(){
+  document.getElementById("callout").classList.add("hidden");
+  try{localStorage.setItem("adn-seen","1");}catch(_){}
 }
-
-async function showInstall(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    const {outcome}=await deferredPrompt.userChoice;
-    deferredPrompt=null;
-    if(outcome==="accepted"){ dismissStrip(); return; }
-  }
-  document.getElementById("install-body").innerHTML=installHTML();
-  openSheet("sheet-install");
-}
-function dismissStrip(){
-  document.getElementById("instrip").classList.add("hidden");
-  try{localStorage.setItem("adn-install-seen","1");}catch(_){}
-  const f=document.getElementById("foot");
-  if(!document.getElementById("foot-install")){
-    f.innerHTML='Swipe left or right to change day · <button class="linkbtn" id="foot-install">Add to home screen</button>';
-    document.getElementById("foot-install").addEventListener("click",showInstall);
-  }
-}
-document.getElementById("instrip-go").addEventListener("click",showInstall);
-document.getElementById("instrip-x").addEventListener("click",dismissStrip);
-document.getElementById("install-body").addEventListener("click",e=>{
-  const b=e.target.closest("[data-plat]");
-  if(!b) return;
-  document.querySelectorAll("#install-body .seg button").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");
-  document.getElementById("ins-steps").innerHTML=stepsHTML(b.dataset.plat);
-});
-
-(function initInstallStrip(){
+document.getElementById("callout-go").addEventListener("click",howToInstall);
+document.getElementById("callout-x").addEventListener("click",hideCallout);
+(function(){
   let seen=false;
-  try{seen=localStorage.getItem("adn-install-seen")==="1";}catch(_){}
-  if(isStandalone()||seen) dismissStrip();
-  else document.getElementById("instrip").classList.remove("hidden");
+  try{seen=localStorage.getItem("adn-seen")==="1";}catch(_){}
+  if(!standalone()&&!seen) document.getElementById("callout").classList.remove("hidden");
 })();
 
 /* ============================================================
-   BOOT
+   Boot, and keep "today" honest across midnight
    ============================================================ */
 state.ti=todayIndex();
-state.sel = state.ti>-1 ? state.ti : 0;
-buildRail();
-syncThemeBtn();
+state.sel=defaultIndex();
+wxLoad();
 render();
+
+/* Pull the forecast in the background; redraw if it lands. */
+function wxRefresh(){
+  wxFetch().then(changed=>{
+    if(!changed) return;
+    render();
+    if(list.classList.contains("open")) document.getElementById("list-body").innerHTML=listHTML();
+  });
+}
+wxRefresh();
+addEventListener("online",wxRefresh);
+
+/* Gates, for any flight close enough to have one. */
+gateSweep();
+setInterval(gateSweep,5*60*1000);
+addEventListener("online",()=>gateSweep());
 
 function refreshToday(){
   const t=todayIndex();
   if(t===state.ti) return;
-  const wasAnchored = (state.ti>-1 && state.sel===state.ti) || state.ti===-1;
+  const wasOnToday = state.ti>-1 ? state.sel===state.ti : state.sel===defaultIndex();
   state.ti=t;
-  buildRail();
-  if(wasAnchored && t>-1) state.sel=t;
+  if(wasOnToday) state.sel = t>-1 ? t : defaultIndex();
   render();
 }
-setInterval(()=>{ tickCountdown(); refreshToday(); },1000);
-
-/* re-evaluate "today" when the app comes back to the foreground */
-document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible") refreshToday();
-});
-
+setInterval(refreshToday,30000);
+setInterval(flightTick,1000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") refreshToday(); });
 
 /* ============================================================
-   SERVICE WORKER — this is what makes it work with no signal
+   Offline
    ============================================================ */
+function netState(){ document.body.classList.toggle("offline",!navigator.onLine); }
+addEventListener("online",netState); addEventListener("offline",netState); netState();
+
+
+/* ---------- service worker: this is what makes it work with no signal ---------- */
 if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
+  addEventListener("load",()=>{
     navigator.serviceWorker.register("sw.js").then(reg=>{
       reg.addEventListener("updatefound",()=>{
-        const nw=reg.installing;
-        if(!nw) return;
+        const nw=reg.installing; if(!nw) return;
         nw.addEventListener("statechange",()=>{
-          if(nw.state==="installed" && navigator.serviceWorker.controller) showUpdate();
+          if(nw.state==="installed"&&navigator.serviceWorker.controller) showUpdate();
         });
       });
     }).catch(()=>{});
@@ -1122,7 +1280,7 @@ if("serviceWorker" in navigator){
 function showUpdate(){
   if(document.getElementById("upd")) return;
   const el=document.createElement("div");
-  el.id="upd"; el.className="updbar";
+  el.id="upd"; el.className="upd";
   el.innerHTML='<span>Itinerary updated.</span><button id="upd-go">Reload</button>';
   document.body.appendChild(el);
   document.getElementById("upd-go").addEventListener("click",()=>{
@@ -1132,12 +1290,6 @@ function showUpdate(){
     });
   });
 }
-
-/* offline indicator */
-function netState(){
-  document.body.classList.toggle("offline", !navigator.onLine);
-}
-addEventListener("online",netState); addEventListener("offline",netState); netState();
 
 </script>
 </body>

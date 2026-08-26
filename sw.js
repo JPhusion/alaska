@@ -1,17 +1,10 @@
 /* Sixteen Days North — offline cache.
    Bump CACHE when you change any file; old caches are dropped on activate. */
-const CACHE = "sdn-v1";
+const CACHE = "sdn-v3";
 const ASSETS = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "fonts.css",
-  "fonts/archivo-latin.woff2",
-  "fonts/archivo-latin-ext.woff2",
-  "fonts/instrument-sans-latin.woff2",
-  "fonts/instrument-sans-latin-ext.woff2",
-  "fonts/jetbrains-mono-latin.woff2",
-  "fonts/jetbrains-mono-latin-ext.woff2",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png"
